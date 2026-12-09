@@ -1,6 +1,9 @@
 # charlatan (development version)
 
 ### BUG FIXES
+* `InternetProvider` makes valid emails, user names and domains in all locales. Before, the domain was often the literal text `NA` for locales with one-word company names (fr_FR, de_DE, hr_HR, bg_BG), used the company suffix (e.g. `ltd.org`) for en_US, and user names could contain apostrophes or spaces. Domains now use the first word of the company name, as in the Python faker library (#161).
+* `InternetProvider$to_ascii()` now applies the locale-specific replacements (for example German umlauts to `ae`, `oe`, `ue` for de_DE), which were silently skipped, and transliterates non-Latin scripts such as Cyrillic and Persian (#161).
+* bg_BG user names were often empty because the user name formats used field names that do not exist in the name data (#161).
 * `PersonProvider_ja_JP` and `ch_name(locale = "ja_JP")` now return names; before, `render()` and `kana_name()` always returned a blank string. `render()` uses the romanized names, like `first_name()` and `last_name()`. `first_kana_name_female()` no longer returns an empty string (#160).
 * `ja_JP` is now an allowed locale for `PersonProvider`, so `fraudster("ja_JP")$name()` works (#160).
 * `CreditCardProvider` and `ch_credit_card_number()` now make numbers with the correct length for each card type and a valid Luhn check digit. Before, most numbers were too long or failed the check, because the prefix length was counted wrongly (#159).

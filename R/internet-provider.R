@@ -23,15 +23,11 @@ InternetProvider <- R6::R6Class(
     #' @description convert to ascii
     #' @param x the stringn to convert to ascii
     to_ascii = function(x) {
-      if (length(private$replacements) != 0) {
-        for (i in seq_along(private$replacements)) {
-          x <- gsub(private$replacements[1], private$replacements[2], x)
-        }
-        # for search, replace in self.replacements:
-        #   string = string.replace(search, replace)
+      for (pair in private$replacements) {
+        x <- gsub(pair[1], pair[2], x, fixed = TRUE)
       }
       check4pkg("stringi")
-      stringi::stri_trans_general(x, "latin-ascii")
+      stringi::stri_trans_general(x, "Any-Latin; Latin-ASCII")
     },
 
     #' @description get an email address
@@ -105,13 +101,13 @@ InternetProvider <- R6::R6Class(
     #' @description a user name
     user_name = function() {
       pattern <- super$random_element(private$user_name_formats)
-      loc <- if (private$has_locale(self$locale, PersonProvider_en_US$new()$allowed_locales())) {
-        self$locale
-      } else {
-        "en_US"
-      }
       out <- private$pp$render(pattern)
-      self$to_ascii(tolower(super$bothify(out)))
+      out <- tolower(self$to_ascii(super$bothify(out)))
+      # keep only characters that are valid in the local part of an email
+      out <- gsub("[^a-z0-9._-]", "", out)
+      out <- gsub("^[._-]+|[._-]+$", "", gsub("\\.{2,}", ".", out))
+      if (!nzchar(out)) out <- super$numerify("user####")
+      out
     },
 
     #' @description a tld
@@ -156,7 +152,12 @@ InternetProvider <- R6::R6Class(
     domain_word = function() {
       xx <- private$cp$company()
       xxx <- strsplit(xx, split = "\\s|-")[[1]]
-      tolower(self$to_ascii(xxx[2]))
+      # use the first word of the company name, which always exists
+      out <- tolower(self$to_ascii(xxx[1]))
+      # keep only characters that are valid in a domain name
+      out <- gsub("[^a-z0-9-]", "", out)
+      if (!nzchar(out)) out <- "example"
+      out
     },
 
     #' @description an ipv4 address or network
