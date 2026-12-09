@@ -19,3 +19,4 @@ appveyor.yml
 .git
 ^\.github$
 ^CRAN-SUBMISSION$
+^codecov\.yml$
