@@ -1,6 +1,7 @@
 # charlatan (development version)
 
 ### BUG FIXES
+* `InternetProvider$mac_address()` now returns a MAC address with six octets instead of seven (#162).
 * `InternetProvider` makes valid emails, user names and domains in all locales. Before, the domain was often the literal text `NA` for locales with one-word company names (fr_FR, de_DE, hr_HR, bg_BG), used the company suffix (e.g. `ltd.org`) for en_US, and user names could contain apostrophes or spaces. Domains now use the first word of the company name, as in the Python faker library (#161).
 * `InternetProvider$to_ascii()` now applies the locale-specific replacements (for example German umlauts to `ae`, `oe`, `ue` for de_DE), which were silently skipped, and transliterates non-Latin scripts such as Cyrillic and Persian (#161).
 * bg_BG user names were often empty because the user name formats used field names that do not exist in the name data (#161).

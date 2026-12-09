@@ -91,3 +91,9 @@ test_that("locale replacements are applied in to_ascii", {
   de <- suppressWarnings(InternetProvider_de_DE$new())
   expect_equal(de$to_ascii("Müller"), "Mueller")
 })
+
+test_that("mac_address has six octets", {
+  aa <- InternetProvider_en_US$new()
+  macs <- replicate(20, aa$mac_address())
+  expect_true(all(grepl("^([0-9a-f]{2}:){5}[0-9a-f]{2}$", macs)))
+})
