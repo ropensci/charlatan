@@ -24,3 +24,15 @@ test_that("ch_ssn", {
   expect_match(ch_ssn(), "\\d\\d\\d-\\d\\d-\\d\\d\\d\\d")
   expect_equal(length(ch_ssn(3)), 3)
 })
+
+test_that("nl_NL BSN always has 9 digits and passes the elfproef", {
+  aa <- SSNProvider_nl_NL$new()
+  set.seed(7)
+  bsn <- replicate(300, aa$render())
+  expect_true(all(grepl("^[0-9]{9}$", bsn)))
+  elfproef <- function(x) {
+    d <- as.integer(strsplit(x, "")[[1]])
+    (sum(d[1:8] * 9:2) - d[9]) %% 11 == 0
+  }
+  expect_true(all(vapply(bsn, elfproef, logical(1))))
+})
