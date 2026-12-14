@@ -71,3 +71,23 @@ test_that("IP address generation works", {
   expect_type(aa$ipv6(network = TRUE), "character")
   expect_true(ipaddress::is_ipv6(ipaddress::ip_network(aa$ipv6(network = TRUE))))
 })
+
+test_that("emails, user names and domains are valid in every locale", {
+  email_regex <- "^[a-z0-9._-]+@[a-z0-9-]+(\\.[a-z0-9-]+)*\\.[a-z]{2,}$"
+  for (loc in InternetProvider_en_US$new()$allowed_locales()) {
+    ip <- suppressWarnings(cr_loc_spec_provider("InternetProvider", loc))
+    emails <- replicate(100, ip$email())
+    expect_true(all(grepl(email_regex, emails)), label = loc)
+    expect_false(any(grepl("@NA\\.|@na\\.", emails)), label = loc)
+    user_names <- replicate(50, ip$user_name())
+    expect_true(all(grepl("^[a-z0-9._-]+$", user_names)), label = loc)
+    # user names come from the locale's name data, not the fallback
+    expect_false(any(grepl("^user[0-9]{4}$", user_names)), label = loc)
+    expect_true(all(grepl("^[a-z0-9-]+$", replicate(50, ip$domain_word()))), label = loc)
+  }
+})
+
+test_that("locale replacements are applied in to_ascii", {
+  de <- suppressWarnings(InternetProvider_de_DE$new())
+  expect_equal(de$to_ascii("Müller"), "Mueller")
+})
