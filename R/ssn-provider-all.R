@@ -48,9 +48,12 @@ SSNProvider_nl_NL <- R6Class(
     #' @description Make a SSN
     #'  Dutch SSN (BSN) is 9 digits that follow a certain proof (elfproef).
     render = function() {
-      first_8 <- sample(0:9, 8, replace = TRUE)
-
-      final_number <- checksum_util(first_8, 9:2) %% 11
+      # a check value of 10 is not a valid digit, so draw again
+      repeat {
+        first_8 <- sample(0:9, 8, replace = TRUE)
+        final_number <- checksum_util(first_8, 9:2) %% 11
+        if (final_number < 10) break
+      }
       bsn <- paste0(c(first_8, final_number), collapse = "")
       bsn
     }
