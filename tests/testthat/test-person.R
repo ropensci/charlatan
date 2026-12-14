@@ -121,3 +121,19 @@ test_that("messy argument turns on messyness.", {
   expect_false(bb$messy)
   expect_true(is.null(bb$person_messy))
 })
+
+test_that("ja_JP names are not blank (render, kana_name and kana parts)", {
+  ja_jp <- PersonProvider_ja_JP$new()
+  rendered <- replicate(50, ja_jp$render())
+  expect_true(all(grepl("^\\S+ \\S+$", rendered)))
+  kana <- replicate(50, ja_jp$kana_name())
+  expect_true(all(grepl("^\\S+ \\S+$", kana)))
+  expect_true(nzchar(ja_jp$first_kana_name_female()))
+  expect_true(all(nzchar(ch_name(5, locale = "ja_JP"))))
+  expect_false(any(trimws(ch_name(5, locale = "ja_JP")) == ""))
+})
+
+test_that("ja_JP is an allowed locale for PersonProvider", {
+  expect_true("ja_JP" %in% PersonProvider_en_US$new()$allowed_locales())
+  expect_type(fraudster("ja_JP")$name(), "character")
+})

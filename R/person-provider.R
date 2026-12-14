@@ -254,7 +254,7 @@ PersonProvider <- R6::R6Class(
       "bg_BG", "fr_FR", "es_ES", "en_US", "fa_IR", "da_DK",
       "cs_CZ", "de_DE", "fr_CH", "de_AT", "fi_FI", "es_MX",
       "en_GB", "hr_HR", "it_IT", "lv_LV", "ko_KR", "lt_LT",
-      "ne_NP", "nl_NL", "no_NO", "pl_PL", "en_NZ"
+      "ne_NP", "nl_NL", "no_NO", "pl_PL", "en_NZ", "ja_JP"
     ),
     provider_ = "PersonProvider"
   )
