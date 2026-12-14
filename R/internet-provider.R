@@ -186,7 +186,7 @@ InternetProvider <- R6::R6Class(
 
     #' @description a mac address
     mac_address = function() {
-      mac <- replicate(7, super$random_int(0, 255))
+      mac <- replicate(6, super$random_int(0, 255))
       paste0(sprintf("%02x", mac), collapse = ":")
     },
 
