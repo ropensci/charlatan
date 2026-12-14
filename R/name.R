@@ -17,7 +17,7 @@
 #' ch_name(locale = "fa_IR", n = 10)
 #' ch_name(locale = "fi_FI", n = 10)
 ch_name <- function(n = 1, locale = NULL, messy = FALSE) {
-  assert(n, c("integer", "numeric"))
+  check_n(n)
   if (is.null(locale)) {
     locale <- "en_US"
   }
@@ -29,6 +29,6 @@ ch_name <- function(n = 1, locale = NULL, messy = FALSE) {
   if (n == 1) {
     pp$render()
   } else {
-    replicate(n, pp$render())
+    rep_n(n, pp$render())
   }
 }

@@ -22,7 +22,7 @@
 #' ch_job(locale = "uk_UA", n = 10)
 #' ch_job(locale = "zh_TW", n = 10)
 ch_job <- function(n = 1, locale = NULL) {
-  assert(n, c("integer", "numeric"))
+  check_n(n)
   if (is.null(locale)) {
     locale <- "en_US"
   }
@@ -30,6 +30,6 @@ ch_job <- function(n = 1, locale = NULL) {
   if (n == 1) {
     jj$render()
   } else {
-    replicate(n, jj$render())
+    rep_n(n, jj$render())
   }
 }

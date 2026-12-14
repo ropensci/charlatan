@@ -16,35 +16,35 @@
 #' ch_credit_card_security_code(n = 10)
 #' # or even ch_credit_card_security_code(n = 500)
 ch_credit_card_provider <- function(n = 1) {
-  assert(n, c("integer", "numeric"))
+  check_n(n)
   if (n == 1) {
     CreditCardProvider$new()$credit_card_provider()
   } else {
     x <- CreditCardProvider$new()
-    replicate(n, x$credit_card_provider())
+    rep_n(n, x$credit_card_provider())
   }
 }
 
 #' @export
 #' @rdname ch_credit
 ch_credit_card_number <- function(n = 1) {
-  assert(n, c("integer", "numeric"))
+  check_n(n)
   if (n == 1) {
     CreditCardProvider$new()$credit_card_number()
   } else {
     x <- CreditCardProvider$new()
-    replicate(n, x$credit_card_number())
+    rep_n(n, x$credit_card_number())
   }
 }
 
 #' @export
 #' @rdname ch_credit
 ch_credit_card_security_code <- function(n = 1) {
-  assert(n, c("integer", "numeric"))
+  check_n(n)
   if (n == 1) {
     CreditCardProvider$new()$credit_card_security_code()
   } else {
     x <- CreditCardProvider$new()
-    replicate(n, x$credit_card_security_code())
+    rep_n(n, x$credit_card_security_code())
   }
 }

@@ -127,3 +127,19 @@ checksum_util <- function(vector, multiplicationvector) {
   stopifnot(length(vector) == length(multiplicationvector))
   sum(vector * multiplicationvector)
 }
+
+# check the `n` argument: a single non-negative whole number
+check_n <- function(n) {
+  if (!is.numeric(n) || length(n) != 1 || is.na(n) || n < 0 ||
+    n != trunc(n)) {
+    stop("n must be a single non-negative whole number", call. = FALSE)
+  }
+  invisible(n)
+}
+
+# like replicate(), but n = 0 gives an empty result of the same type
+rep_n <- function(n, expr, simplify = "array") {
+  fun <- eval.parent(substitute(function(...) expr))
+  res <- sapply(integer(max(n, 1)), fun, simplify = simplify)
+  if (n == 0) res[0] else res
+}

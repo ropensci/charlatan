@@ -23,7 +23,7 @@ test_that("ch_gene_sequence works", {
 test_that("ch_gene_sequence fails well", {
   expect_error(
     ch_gene_sequence("xx"),
-    "n must be of class integer, numeric"
+    "n must be a single non-negative whole number"
   )
 
   expect_error(

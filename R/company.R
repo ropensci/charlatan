@@ -15,7 +15,7 @@
 #' ch_company(locale = "es_MX", n = 10)
 #' ch_company(locale = "hr_HR", n = 10)
 ch_company <- function(n = 1, locale = NULL) {
-  assert(n, c("integer", "numeric"))
+  check_n(n)
   # temp workaround
   if (is.null(locale)) {
     locale <- "en_US"
@@ -24,6 +24,6 @@ ch_company <- function(n = 1, locale = NULL) {
   if (n == 1) {
     x$company()
   } else {
-    replicate(n, x$company())
+    rep_n(n, x$company())
   }
 }

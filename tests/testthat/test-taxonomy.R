@@ -61,16 +61,16 @@ test_that("ch_taxonomic_species works", {
 test_that("ch_name fails well", {
   expect_error(
     ch_taxonomic_genus("xx"),
-    "n must be of class integer, numeric"
+    "n must be a single non-negative whole number"
   )
 
   expect_error(
     ch_taxonomic_epithet("xx"),
-    "n must be of class integer, numeric"
+    "n must be a single non-negative whole number"
   )
 
   expect_error(
     ch_taxonomic_species("xx"),
-    "n must be of class integer, numeric"
+    "n must be a single non-negative whole number"
   )
 })

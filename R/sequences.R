@@ -12,12 +12,12 @@
 #' ch_gene_sequence(length = 500)
 #' ch_gene_sequence(10, length = 500)
 ch_gene_sequence <- function(n = 1, length = 30) {
-  assert(n, c("integer", "numeric"))
+  check_n(n)
   assert(length, c("integer", "numeric"))
   if (n == 1) {
     SequenceProvider$new()$render(length)
   } else {
     x <- SequenceProvider$new()
-    replicate(n, x$render(length))
+    rep_n(n, x$render(length))
   }
 }
