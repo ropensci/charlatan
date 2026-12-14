@@ -1,6 +1,7 @@
 # charlatan (development version)
 
 ### BUG FIXES
+* `ch_timezone()`, `DateTimeProvider$timezone()` and `fraudster()$timezone()` now return a timezone name such as `"Europe/Amsterdam"` (a character vector), as documented. Before, they returned a list with a whole country record (timezones, code, continent, name and capital). This changes the output type: code that used fields such as `$code` needs updating (#171).
 * charlatan now depends on R (>= 3.4.0), the version that its dependency tibble needs. The old minimum, R (>= 2.10), was not achievable in practice (#148).
 * `SSNProvider_nl_NL` (Dutch BSN) no longer returns 10-digit numbers that fail the elfproef; this happened about 1 in 11 times (#163).
 * `InternetProvider$mac_address()` now returns a MAC address with six octets instead of seven (#162).

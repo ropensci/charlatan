@@ -282,7 +282,8 @@ DateTimeProvider <- R6::R6Class(
 
     #' @description generate a timezone
     timezone = function() {
-      super$random_element(self$countries)
+      country <- self$countries[[sample.int(length(self$countries), 1)]]
+      super$random_element(country[[1]])
     },
 
     #' @description Generate a date time based on a random date between

@@ -38,7 +38,7 @@ test_that("fraudster - all the things work", {
   expect_type(aa$lon(), "double")
   expect_type(aa$position(), "double")
   expect_type(aa$doi(), "character")
-  expect_type(aa$timezone(), "list")
+  expect_type(aa$timezone(), "character")
   expect_type(aa$unix_time(), "double")
   expect_s3_class(aa$date_time(), "POSIXct")
   expect_type(aa$genus(), "character")

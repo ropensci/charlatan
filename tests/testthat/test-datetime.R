@@ -23,20 +23,20 @@ test_that("DateTimeProvider works", {
   expect_type(aa$century(), "character")
 
   expect_type(aa$timezone, "closure")
-  expect_type(aa$timezone(), "list")
+  expect_type(aa$timezone(), "character")
+  expect_length(aa$timezone(), 1)
 })
 
 
 test_that("ch_timezone", {
   aa <- ch_timezone()
 
-  expect_type(aa, "list")
-  expect_type(aa[[1]], "list")
-  expect_type(aa[[1]][[1]], "character")
-  expect_type(aa[[1]]$code, "character")
-  expect_type(aa[[1]]$continent, "character")
-  expect_type(aa[[1]]$name, "character")
-  expect_type(aa[[1]]$capital, "character")
+  expect_type(aa, "character")
+  expect_length(aa, 1)
+  all_timezones <- unlist(lapply(dt_countries, `[[`, 1))
+  zones <- ch_timezone(50)
+  expect_type(zones, "character")
+  expect_true(all(zones %in% all_timezones))
 })
 
 test_that("ch_timezone - n parameter", {
