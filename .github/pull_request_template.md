@@ -1,5 +1,8 @@
 <!--- Provide a general summary of your changes in the Title above -->
 
+<!--- Please open pull requests against the `devel` branch, not `master`.
+`master` only changes when `devel` is merged in for a CRAN release. -->
+
 ## Description
 <!--- Describe your changes in detail -->
 

@@ -113,7 +113,7 @@ Yes we welcome new locales for existing Providers!
 
 - First open an issue and explain your plan.
 - then clone the repository 
-- then open a Pull-Request
+- then open a Pull-Request against the `devel` branch
 
 Here is what we want to see in the Pull Request:
 
@@ -193,7 +193,7 @@ Yes we are open to new providers, but we need a use case: is it something you wa
 
 - First open an issue and explain your plan.
 - then clone the repository 
-- then open a Pull-Request
+- then open a Pull-Request against the `devel` branch
 
 Here is what we want to see in the Pull Request:
 
