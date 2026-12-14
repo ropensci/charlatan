@@ -74,3 +74,12 @@ test_that("ch_date_time - n parameter", {
   expect_equal(length(ch_date_time(n = 100)), 100)
   expect_equal(length(ch_date_time(n = 500)), 500)
 })
+
+test_that("ch_date_time returns POSIXct for any n", {
+  for (n in c(0, 1, 2, 10)) {
+    out <- ch_date_time(n = n)
+    expect_s3_class(out, "POSIXct")
+    expect_length(out, n)
+  }
+  expect_identical(class(fraudster()$date_time(3)), class(ch_date_time(3)))
+})
