@@ -1,3 +1,8 @@
+# charlatan (development version)
+
+### BUG FIXES
+* The vignette "Creating realistic data" no longer fails to build when the suggested package `ipaddress` is not installed; the IP address field is only generated when it is available.
+
 # charlatan 0.6.2
 
 No changes but a rebuild of the docs with a new version of devtools. Due to

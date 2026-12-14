@@ -229,7 +229,8 @@ prot_health <- list(
   dob = as.Date(dtp$date_time_between("1930-01-01", "1990-12-31")),
   # I've decided record number is an integer between 10000 - 99999
   medical_record_number = np$integer(min = 10000, max = 99999),
-  ip_address = ip$ipv4()
+  # ip addresses need the suggested package {ipaddress}
+  ip_address = if (requireNamespace("ipaddress", quietly = TRUE)) ip$ipv4() else NA
 )
 prot_health
 ```
