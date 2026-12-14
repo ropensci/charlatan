@@ -116,3 +116,15 @@ test_that("FraudsterClient - fails well", {
     "foobar not in set of available locales"
   )
 })
+
+test_that("fraudster position matches ch_position", {
+  aa <- fraudster()
+  one <- aa$position()
+  expect_type(one, "double")
+  expect_null(dim(one))
+  expect_length(one, 2)
+  many <- aa$position(n = 3)
+  expect_type(many, "list")
+  expect_length(many, 3)
+  expect_identical(class(many), class(ch_position(3)))
+})

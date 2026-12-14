@@ -1,6 +1,7 @@
 # charlatan (development version)
 
 ### BUG FIXES
+* `fraudster()$position()` now returns the same shape as `ch_position()`: a numeric pair for `n = 1` and a list of pairs otherwise. Before, it returned a matrix with two rows (#175).
 * When a locale has no data for a provider, `fraudster()` and the `ch_*()` functions with a `locale` argument now fall back to the en_US data with a warning, as described in the NEWS for 0.6.1. Before, `fraudster("fr_FR")$address()` and `ch_generate(locale = "ja_JP")` gave an error. `fraudster()` gives one warning that lists all providers that fall back. Unknown locales are still an error (#174).
 * `ch_date_time()` now always returns a POSIXct vector. Before, `n = 1` returned a POSIXct but other values of `n` returned a list of POSIXct values. `fraudster()$date_time()` already returned a vector. Code that indexed the result with `[[` still works (#173).
 * All `ch_*()` functions and `fraudster()` methods now check `n` and give a clear error ("n must be a single non-negative whole number") for `NA`, negative, non-whole or multiple values. Before, these gave cryptic errors such as "missing value where TRUE/FALSE needed", or silently rounded down (`n = 2.5`) (#172).
