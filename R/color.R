@@ -79,7 +79,7 @@ ch_safe_hex_color <- function(n = 1) {
 #' @rdname ch_color
 ch_rgb_color <- function(n = 1) {
   x <- color_provider(n, "en_US")
-  replicate(n, x$rgb_color(), simplify = FALSE)
+  rep_n(n, x$rgb_color(), simplify = FALSE)
 }
 
 #' @export
@@ -94,7 +94,7 @@ ch_rgb_css_color <- function(n = 1) {
 }
 
 color_provider <- function(n, locale = NULL) {
-  assert(n, c("integer", "numeric"))
+  check_n(n)
 
   if (is.null(locale)) {
     locale <- "en_US"

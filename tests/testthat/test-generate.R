@@ -56,7 +56,7 @@ test_that("ch_generate fails well", {
 
   expect_error(
     ch_generate(n = "Asdf"),
-    "n must be of class integer, numeric"
+    "n must be a single non-negative whole number"
   )
 
   expect_error(

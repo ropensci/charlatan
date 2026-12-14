@@ -9,11 +9,11 @@
 #' ch_missing(letters, 10)
 #' ch_missing(letters, 20)
 ch_missing <- function(x, n = 1) {
-  assert(n, c("integer", "numeric"))
+  check_n(n)
   mdp <- MissingDataProvider$new()
   if (n == 1) {
     mdp$make_missing(x)
   } else {
-    replicate(n, mdp$make_missing(x))
+    rep_n(n, mdp$make_missing(x))
   }
 }

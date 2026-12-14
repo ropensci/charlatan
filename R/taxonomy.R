@@ -20,35 +20,35 @@
 #' ch_taxonomic_species(10)
 #' # or even ch_taxonomic_species(500)
 ch_taxonomic_genus <- function(n = 1, locale = "en_US") {
-  assert(n, c("integer", "numeric"))
+  check_n(n)
   x <- subclass(provider = "TaxonomyProvider", locale = locale)
   if (n == 1) {
     x$genus()
   } else {
-    replicate(n, x$genus())
+    rep_n(n, x$genus())
   }
 }
 
 #' @export
 #' @rdname taxonomy
 ch_taxonomic_epithet <- function(n = 1, locale = "en_US") {
-  assert(n, c("integer", "numeric"))
+  check_n(n)
   x <- subclass(provider = "TaxonomyProvider", locale = locale)
   if (n == 1) {
     x$epithet()
   } else {
-    replicate(n, x$epithet())
+    rep_n(n, x$epithet())
   }
 }
 
 #' @export
 #' @rdname taxonomy
 ch_taxonomic_species <- function(n = 1, locale = "en_US") {
-  assert(n, c("integer", "numeric"))
+  check_n(n)
   x <- subclass(provider = "TaxonomyProvider", locale = locale)
   if (n == 1) {
     x$species()
   } else {
-    replicate(n, x$species())
+    rep_n(n, x$species())
   }
 }

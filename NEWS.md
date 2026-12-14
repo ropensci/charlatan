@@ -1,6 +1,8 @@
 # charlatan (development version)
 
 ### BUG FIXES
+* All `ch_*()` functions and `fraudster()` methods now check `n` and give a clear error ("n must be a single non-negative whole number") for `NA`, negative, non-whole or multiple values. Before, these gave cryptic errors such as "missing value where TRUE/FALSE needed", or silently rounded down (`n = 2.5`) (#172).
+* `n = 0` now returns an empty vector of the same type as other values of `n` (for example `character(0)`), instead of an empty list. `ch_generate(n = 0)` now returns a tibble with typed columns (#172).
 * `ch_timezone()`, `DateTimeProvider$timezone()` and `fraudster()$timezone()` now return a timezone name such as `"Europe/Amsterdam"` (a character vector), as documented. Before, they returned a list with a whole country record (timezones, code, continent, name and capital). This changes the output type: code that used fields such as `$code` needs updating (#171).
 * charlatan now depends on R (>= 3.4.0), the version that its dependency tibble needs. The old minimum, R (>= 2.10), was not achievable in practice (#148).
 * `SSNProvider_nl_NL` (Dutch BSN) no longer returns 10-digit numbers that fail the elfproef; this happened about 1 in 11 times (#163).
