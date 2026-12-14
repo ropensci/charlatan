@@ -69,7 +69,7 @@ test_that("coordinates, numbers and time work", {
   expect_type(ch_lon(), "double")
   expect_type(ch_lat(), "double")
   expect_type(ch_position(), "double")
-  expect_type(ch_timezone(), "list")
+  expect_type(ch_timezone(), "character")
   # time
   expect_type(ch_unix_time(), "double")
   expect_type(ch_date_time(), "double")
