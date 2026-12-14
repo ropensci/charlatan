@@ -50,7 +50,7 @@ Suggests:
 RoxygenNote: 7.3.3
 Config/testthat/edition: 3
 Depends: 
-    R (>= 2.10)
+    R (>= 3.4.0)
 Collate: 
     'address-provider-en_GB.R'
     'address-provider-en_NZ.R'

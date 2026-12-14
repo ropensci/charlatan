@@ -1,6 +1,7 @@
 # charlatan (development version)
 
 ### BUG FIXES
+* charlatan now depends on R (>= 3.4.0), the version that its dependency tibble needs. The old minimum, R (>= 2.10), was not achievable in practice (#148).
 * `SSNProvider_nl_NL` (Dutch BSN) no longer returns 10-digit numbers that fail the elfproef; this happened about 1 in 11 times (#163).
 * `InternetProvider$mac_address()` now returns a MAC address with six octets instead of seven (#162).
 * `InternetProvider` makes valid emails, user names and domains in all locales. Before, the domain was often the literal text `NA` for locales with one-word company names (fr_FR, de_DE, hr_HR, bg_BG), used the company suffix (e.g. `ltd.org`) for en_US, and user names could contain apostrophes or spaces. Domains now use the first word of the company name, as in the Python faker library (#161).
