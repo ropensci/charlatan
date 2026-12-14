@@ -21,7 +21,7 @@ ch_phone_number <- function(n = 1, locale = NULL) {
   if (is.null(locale)) {
     locale <- "en_US"
   }
-  pn <- cr_loc_spec_provider("PhoneNumberProvider", locale)
+  pn <- locale_provider("PhoneNumberProvider", locale)
   if (n == 1) {
     pn$render()
   } else {

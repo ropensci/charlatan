@@ -21,7 +21,7 @@ ch_name <- function(n = 1, locale = NULL, messy = FALSE) {
   if (is.null(locale)) {
     locale <- "en_US"
   }
-  pp <- cr_loc_spec_provider("PersonProvider", locale)
+  pp <- locale_provider("PersonProvider", locale)
   if (!is.logical(messy)) {
     stop("Messy should be TRUE, or FALSE", call. = FALSE)
   }

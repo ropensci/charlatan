@@ -38,3 +38,11 @@ test_that("ch_name fails well", {
     "Messy should be TRUE, or FALSE"
   )
 })
+
+test_that("ch_* functions with a locale fall back to en_US with a warning", {
+  expect_warning(x <- ch_job(2, locale = "ja_JP"), "does not have locale ja_JP")
+  expect_length(x, 2)
+  expect_warning(x <- ch_ssn(1, locale = "fr_FR"), "does not have locale fr_FR")
+  expect_type(x, "character")
+  expect_error(ch_job(locale = "foobar"), "There is no locale foobar for provider JobProvider")
+})

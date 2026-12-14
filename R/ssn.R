@@ -14,7 +14,7 @@ ch_ssn <- function(n = 1, locale = NULL) {
   if (is.null(locale)) {
     locale <- "en_US"
   }
-  x <- cr_loc_spec_provider("SSNProvider", locale)
+  x <- locale_provider("SSNProvider", locale)
   if (n == 1) {
     x$render()
   } else {

@@ -99,6 +99,27 @@ subclass <- function(provider, locale = NULL) {
   prov
 }
 
+# localized provider for the ch_*() functions: an unknown locale is an
+# error, a known locale that this provider lacks falls back to en_US
+# with a warning
+locale_provider <- function(provider, locale = NULL) {
+  if (is.null(locale)) locale <- "en_US"
+  prov <- cr_loc_spec_provider(provider, "en_US")
+  if (locale %in% prov$allowed_locales()) {
+    return(cr_loc_spec_provider(provider, locale))
+  }
+  if (!locale %in% available_locales) {
+    stop(sprintf("There is no locale %s for provider %s", locale, provider),
+      call. = FALSE
+    )
+  }
+  warning(sprintf(
+    "%s does not have locale %s, defaulting to en_US locale.",
+    provider, locale
+  ), call. = FALSE)
+  prov
+}
+
 raise_class <- function(name = NULL) {
   msg <- "You cannot instantiate this Parent Provider: {{name}}, \nuse one of the provided localized versions: for example {{name}}_en_US"
   stop(whisker.render(msg, data = list(name = name)), call. = FALSE)
