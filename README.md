@@ -66,7 +66,7 @@ dev version
 
 
 ``` r
-remotes::install_github("ropensci/charlatan")
+remotes::install_github("ropensci/charlatan@devel")
 ```
 
 
@@ -214,7 +214,7 @@ does and a more in depth vignette about creating realistic data.
 * Kyle Voytovich (https://github.com/kylevoyto)
 * Martin Pedersen (https://github.com/MartinMSPedersen)
 
-If you would like to contribute, see [CONTRIBUTING (on github)](.github/CONTRIBUTING.md)
+If you would like to contribute, see [CONTRIBUTING (on github)](.github/CONTRIBUTING.md). Please open pull requests against the `devel` branch; `master` holds the latest CRAN release.
 
 ## similar art
 

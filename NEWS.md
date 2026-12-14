@@ -1,8 +1,10 @@
 # charlatan (development version)
 
 ### BUG FIXES
-* `PersonProvider_ja_JP` and `ch_name(locale = "ja_JP")` now return names; before, `render()` and `kana_name()` always returned a blank string. `render()` uses the romanized names, like `first_name()` and `last_name()`. `first_kana_name_female()` no longer returns an empty string.
-* `ja_JP` is now an allowed locale for `PersonProvider`, so `fraudster("ja_JP")$name()` works.
+* `PersonProvider_ja_JP` and `ch_name(locale = "ja_JP")` now return names; before, `render()` and `kana_name()` always returned a blank string. `render()` uses the romanized names, like `first_name()` and `last_name()`. `first_kana_name_female()` no longer returns an empty string (#160).
+* `ja_JP` is now an allowed locale for `PersonProvider`, so `fraudster("ja_JP")$name()` works (#160).
+* `CreditCardProvider` and `ch_credit_card_number()` now make numbers with the correct length for each card type and a valid Luhn check digit. Before, most numbers were too long or failed the check, because the prefix length was counted wrongly (#159).
+* The vignette "Creating realistic data" no longer fails to build when the suggested package `ipaddress` is not installed; the IP address field is only generated when it is available (#158).
 
 # charlatan 0.6.2
 

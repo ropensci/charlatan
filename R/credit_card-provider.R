@@ -96,25 +96,17 @@ CreditCardProvider <- R6::R6Class(
     #' @param prefix the start of the CC number as a string, any number of digits.
     #' @param length the length of the CC number to generate. Typically 13 or 16
     generate_number = function(prefix, length = 13) {
-      number <- prefix
-      # Generate random char digits
-      number <- paste0(number, paste0(rep("#", (length - length(prefix) - 1)), collapse = ""))
-      number <- super$numerify(number)
-      reverse <- rev_s(number)
-      # Calculate sum
-      tot <- 0
-      pos <- 1
-      while (pos < length - 1) {
-        tot <- sum(tot, self$luhn_lookup[[substring(reverse, pos, pos)]])
-        if (pos != (length - 2)) {
-          tot <- sum(tot, as.integer(substring(reverse, pos + 1, pos + 1)))
-        }
-        pos <- sum(pos, 2)
-      }
-      # Calculate check digit
-      check_digit <- (10 - (tot %% 10)) %% 10
-      number <- paste0(number, as.character(check_digit))
-      return(number)
+      prefix <- as.character(prefix)
+      # Generate random digits, leaving room for the check digit
+      n_random <- length - nchar(prefix) - 1
+      number <- paste0(prefix, super$numerify(strrep("#", n_random)))
+      # Calculate the Luhn check digit
+      digits <- rev(as.integer(strsplit(number, "")[[1]]))
+      doubled <- seq_along(digits) %% 2 == 1
+      digits[doubled] <- digits[doubled] * 2
+      digits[digits > 9] <- digits[digits > 9] - 9
+      check_digit <- (10 - (sum(digits) %% 10)) %% 10
+      paste0(number, check_digit)
     },
 
     #' @description credit card provider
