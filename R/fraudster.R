@@ -89,6 +89,12 @@ FraudsterClient <- R6::R6Class(
       ## FIXME: taxonomyprovider should not be locale specific see issue #137
       private$tp <- private$enable_provider_if_possible("TaxonomyProvider", locale = "en_US")
       private$uap <- private$enable_provider_if_possible("UserAgentProvider", locale = self$locale)
+      if (length(private$fallbacks) > 0) {
+        warning(sprintf(
+          "%s do not have locale %s, defaulting to en_US locale for these.",
+          paste(private$fallbacks, collapse = ", "), self$locale
+        ), call. = FALSE)
+      }
     },
 
     #' @description print method for the `FraudsterClient` class
@@ -389,9 +395,13 @@ FraudsterClient <- R6::R6Class(
       if (locale %in% cr_loc_spec_provider(provider, "en_US")$allowed_locales()) {
         cr_loc_spec_provider(provider, locale)
       } else {
-        NULL
+        # fall back to en_US; initialize() warns once for all of these
+        private$fallbacks <- c(private$fallbacks, provider)
+        cr_loc_spec_provider(provider, "en_US")
       }
     },
+    # providers that fell back to en_US
+    fallbacks = NULL,
     # check if provider is active
     check_prov = function(provider, abbr) {
       if (is.null(private[[abbr]])) {
