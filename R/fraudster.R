@@ -237,7 +237,12 @@ FraudsterClient <- R6::R6Class(
     #' @param bbox a bounding box, see [ch_position()]
     position = function(n = 1, bbox = NULL) {
       check_n(n)
-      rep_n(n, private$coordp$position(bbox = bbox))
+      # same shape as ch_position(): a pair for n = 1, else a list of pairs
+      if (n == 1) {
+        private$coordp$position(bbox = bbox)
+      } else {
+        rep_n(n, private$coordp$position(bbox = bbox), simplify = FALSE)
+      }
     },
 
     #' @description DOIs
