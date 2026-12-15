@@ -39,10 +39,7 @@ ch_unix_time <- function(n = 1) {
 #' @rdname date_time
 ch_date_time <- function(n = 1) {
   check_n(n)
-  if (n == 1) {
-    DateTimeProvider$new()$date_time()
-  } else {
-    x <- DateTimeProvider$new()
-    rep_n(n, x$date_time(), simplify = FALSE)
-  }
+  x <- DateTimeProvider$new()
+  # always a POSIXct vector, whatever n is
+  x$date_time_fromtimestamp(rep_n(n, x$unix_time()))
 }

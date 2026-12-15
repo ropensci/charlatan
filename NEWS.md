@@ -1,6 +1,7 @@
 # charlatan (development version)
 
 ### BUG FIXES
+* `ch_date_time()` now always returns a POSIXct vector. Before, `n = 1` returned a POSIXct but other values of `n` returned a list of POSIXct values. `fraudster()$date_time()` already returned a vector. Code that indexed the result with `[[` still works (#173).
 * All `ch_*()` functions and `fraudster()` methods now check `n` and give a clear error ("n must be a single non-negative whole number") for `NA`, negative, non-whole or multiple values. Before, these gave cryptic errors such as "missing value where TRUE/FALSE needed", or silently rounded down (`n = 2.5`) (#172).
 * `n = 0` now returns an empty vector of the same type as other values of `n` (for example `character(0)`), instead of an empty list. `ch_generate(n = 0)` now returns a tibble with typed columns (#172).
 * `ch_timezone()`, `DateTimeProvider$timezone()` and `fraudster()$timezone()` now return a timezone name such as `"Europe/Amsterdam"` (a character vector), as documented. Before, they returned a list with a whole country record (timezones, code, continent, name and capital). This changes the output type: code that used fields such as `$code` needs updating (#171).
