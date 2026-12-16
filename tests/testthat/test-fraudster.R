@@ -73,7 +73,7 @@ test_that("fraudster locale support works", {
     {
       bb <- fraudster(locale = "fr_FR")
     },
-    regexp = "does not have locale fr_FR"
+    regexp = "not have locale fr_FR"
   )
 
   expect_s3_class(bb, "FraudsterClient")

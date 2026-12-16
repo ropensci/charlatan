@@ -2,35 +2,14 @@ test_that("InternetProvider works", {
   aa <- InternetProvider_en_US$new()
   expect_s3_class(aa, "InternetProvider")
   expect_s3_class(aa, "R6")
-  # we don't have providers for every locale, so some
-  # providers that are called from InternetProvider will
-  # default to en_US and warn us. That is good and useful but
-  # we must capture and check those warnings.
-  # But I don't want to hard-code all the locales that are missing for every
-  # combination of locales. So here is a workaround to check all methods for
-  # all locales but also capture all warnings.
-
-  cp <- locale_mismatch("InternetProvider", "CompanyProvider")
-  lp <- locale_mismatch("InternetProvider", "LoremProvider")
-  pp <- locale_mismatch("InternetProvider", "PersonProvider")
-  warn_locales <- unique(c(cp, lp, pp))
-  local_edition(2) ## some of these providers have multiple subproviders and
-  # therefore multiple warnings, but version 3 of testthat only captures the
-  # first warning
-
+  # some locales lack the company, person or lorem data that
+  # InternetProvider uses internally; it then uses en_US data for those
+  # parts without a warning (the user did not ask for those providers)
   for (loc in aa$allowed_locales()) {
-    # bit of a workaround to make sure we capture warnings for a subset only.
-    if (loc %in% warn_locales) {
-      expect_warning(
-        {
-          ip <- cr_loc_spec_provider("InternetProvider", loc)
-        },
-        regexp = sprintf("Provider does not have locale %s, defaulting to", loc),
-        label = loc
-      )
-    } else {
-      ip <- cr_loc_spec_provider("InternetProvider", loc)
-    }
+    expect_no_warning(
+      ip <- cr_loc_spec_provider("InternetProvider", loc),
+      message = "does not have locale"
+    )
 
     expect_type(ip$tld, "closure")
     expect_type(ip$tld(), "character")
