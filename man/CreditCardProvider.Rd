@@ -11,6 +11,8 @@ z <- CreditCardProvider$new()
 z$credit_card_provider()
 z$credit_card_number()
 z$credit_card_security_code()
+z$credit_card_expire()
+z$credit_card_full()
 z$generate_number(13)
 }
 \keyword{internal}
@@ -31,6 +33,8 @@ z$generate_number(13)
 \item \href{#method-CreditCardProvider-generate_number}{\code{CreditCardProvider$generate_number()}}
 \item \href{#method-CreditCardProvider-credit_card_provider}{\code{CreditCardProvider$credit_card_provider()}}
 \item \href{#method-CreditCardProvider-credit_card_number}{\code{CreditCardProvider$credit_card_number()}}
+\item \href{#method-CreditCardProvider-credit_card_expire}{\code{CreditCardProvider$credit_card_expire()}}
+\item \href{#method-CreditCardProvider-credit_card_full}{\code{CreditCardProvider$credit_card_full()}}
 \item \href{#method-CreditCardProvider-credit_card_security_code}{\code{CreditCardProvider$credit_card_security_code()}}
 \item \href{#method-CreditCardProvider-clone}{\code{CreditCardProvider$clone()}}
 }
@@ -114,6 +118,49 @@ credit card provider
 credit card number
 \subsection{Usage}{
 \if{html}{\out{<div class="r">}}\preformatted{CreditCardProvider$credit_card_number(card_type = NULL)}\if{html}{\out{</div>}}
+}
+
+\subsection{Arguments}{
+\if{html}{\out{<div class="arguments">}}
+\describe{
+\item{\code{card_type}}{(character) a card type, see \code{credit_card_types}}
+}
+\if{html}{\out{</div>}}
+}
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-CreditCardProvider-credit_card_expire"></a>}}
+\if{latex}{\out{\hypertarget{method-CreditCardProvider-credit_card_expire}{}}}
+\subsection{Method \code{credit_card_expire()}}{
+credit card expiry date
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{CreditCardProvider$credit_card_expire(
+  start_date = Sys.Date(),
+  end_date = Sys.Date() + 3652,
+  date_format = "\%m/\%y"
+)}\if{html}{\out{</div>}}
+}
+
+\subsection{Arguments}{
+\if{html}{\out{<div class="arguments">}}
+\describe{
+\item{\code{start_date, end_date}}{(character/Date) the expiry date is
+picked between these dates. Default: from today to 10 years from today}
+
+\item{\code{date_format}}{(character) format of the date, passed to
+\code{\link[=format]{format()}}. Default: \code{"\%m/\%y"}}
+}
+\if{html}{\out{</div>}}
+}
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-CreditCardProvider-credit_card_full"></a>}}
+\if{latex}{\out{\hypertarget{method-CreditCardProvider-credit_card_full}{}}}
+\subsection{Method \code{credit_card_full()}}{
+a full credit card: card type, owner name,
+number with expiry date, and security code, on separate lines
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{CreditCardProvider$credit_card_full(card_type = NULL)}\if{html}{\out{</div>}}
 }
 
 \subsection{Arguments}{

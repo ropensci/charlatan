@@ -75,3 +75,39 @@ test_that("generate_number makes a valid number of the requested length", {
   expect_true(luhn_valid(aa$generate_number("6011", 16)))
   expect_true(startsWith(aa$generate_number("6011", 16), "6011"))
 })
+
+test_that("credit_card_expire gives a future month/year", {
+  aa <- CreditCardProvider$new()
+  x <- aa$credit_card_expire()
+  expect_type(x, "character")
+  expect_match(x, "^(0[1-9]|1[0-2])/[0-9]{2}$")
+  d <- as.Date(paste0("01/", x), "%d/%m/%y")
+  expect_gte(d, as.Date(format(Sys.Date(), "%Y-%m-01")))
+  expect_lte(d, Sys.Date() + 3660)
+  expect_match(
+    aa$credit_card_expire("2030-01-01", "2030-12-31", "%Y-%m"),
+    "^2030-[0-9]{2}$"
+  )
+})
+
+test_that("credit_card_full gives all parts of a card", {
+  aa <- CreditCardProvider$new()
+  x <- aa$credit_card_full("amex")
+  expect_type(x, "character")
+  parts <- strsplit(x, "\n")[[1]]
+  expect_length(parts, 4)
+  expect_equal(parts[1], "American Express")
+  expect_match(parts[2], "^\\S+ \\S+")
+  expect_match(parts[3], "^3[47][0-9]{13} (0[1-9]|1[0-2])/[0-9]{2}$")
+  expect_match(parts[4], "^CID: [0-9]{4}$")
+  # a CreditCard object also works as card_type
+  card <- aa$credit_card_type("visa13")
+  expect_match(aa$credit_card_full(card), "^VISA 13 digit\n")
+})
+
+test_that("ch_credit_card_expire and ch_credit_card_full", {
+  expect_match(ch_credit_card_expire(), "^[0-9]{2}/[0-9]{2}$")
+  expect_length(ch_credit_card_expire(5), 5)
+  expect_type(ch_credit_card_full(), "character")
+  expect_length(ch_credit_card_full(3), 3)
+})
