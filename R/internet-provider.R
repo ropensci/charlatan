@@ -16,9 +16,9 @@ InternetProvider <- R6::R6Class(
     #' @return A new object
     initialize = function() {
       super$initialize()
-      private$cp <- subclass("CompanyProvider", locale = self$locale)
-      private$pp <- subclass("PersonProvider", locale = self$locale)
-      private$lp <- subclass("LoremProvider", locale = self$locale)
+      private$cp <- subclass_quiet("CompanyProvider", locale = self$locale)
+      private$pp <- subclass_quiet("PersonProvider", locale = self$locale)
+      private$lp <- subclass_quiet("LoremProvider", locale = self$locale)
     },
     #' @description convert to ascii
     #' @param x the stringn to convert to ascii

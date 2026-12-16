@@ -13,6 +13,11 @@ PersonProvider <- R6::R6Class(
     #' @param messy make it messy
     initialize = function(messy = FALSE) {
       super$initialize()
+      if (missing(messy) && is.logical(charlatan_settings_env$global_messy)) {
+        # nothing asked locally: follow the global setting without a warning
+        # (locales without messy data simply stay clean)
+        messy <- charlatan_settings_env$global_messy && self$messy_is_possible()
+      }
       self$change_messy(messy)
     },
     #' @description internal function to figure out if

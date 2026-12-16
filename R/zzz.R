@@ -99,6 +99,18 @@ subclass <- function(provider, locale = NULL) {
   prov
 }
 
+# localized provider used inside another provider (e.g. the LoremProvider
+# inside InternetProvider): falls back to en_US silently, because the user
+# did not ask for this provider and cannot act on a warning about it
+subclass_quiet <- function(provider, locale = NULL) {
+  if (is.null(locale)) locale <- "en_US"
+  prov <- cr_loc_spec_provider(provider, "en_US")
+  if (locale %in% prov$allowed_locales()) {
+    prov <- cr_loc_spec_provider(provider, locale)
+  }
+  prov
+}
+
 # localized provider for the ch_*() functions: an unknown locale is an
 # error, a known locale that this provider lacks falls back to en_US
 # with a warning

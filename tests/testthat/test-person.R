@@ -135,5 +135,6 @@ test_that("ja_JP names are not blank (render, kana_name and kana parts)", {
 
 test_that("ja_JP is an allowed locale for PersonProvider", {
   expect_true("ja_JP" %in% PersonProvider_en_US$new()$allowed_locales())
-  expect_type(fraudster("ja_JP")$name(), "character")
+  # other providers fall back to en_US for ja_JP with a warning
+  expect_type(suppressWarnings(fraudster("ja_JP"))$name(), "character")
 })
