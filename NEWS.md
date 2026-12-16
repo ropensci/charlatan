@@ -28,6 +28,10 @@
 * `CreditCardProvider` and `ch_credit_card_number()` now make numbers with the correct length for each card type and a valid Luhn check digit. Before, most numbers were too long or failed the check, because the prefix length was counted wrongly (#159).
 * The vignette "Creating realistic data" no longer fails to build when the suggested package `ipaddress` is not installed; the IP address field is only generated when it is available (#158).
 
+### MINOR IMPROVEMENTS
+* The `DateTimeProvider` examples used `"%Y-%M-%d"`, where `%M` is minutes, not months. They now use `%m`, and show how to format a result of `date_time_between()` as a date (#103).
+
+
 # charlatan 0.6.2
 
 No changes but a rebuild of the docs with a new version of devtools. Due to

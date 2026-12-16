@@ -13,7 +13,8 @@ z$centuries
 z$century()
 z$timezone()
 z$unix_time()
-z$date("\%Y-\%M-\%d")
+z$date()
+z$date("\%d/\%m/\%Y")
 z$date_time()
 z$year()
 z$iso8601("1932-02-12 05:32:12")
@@ -25,6 +26,11 @@ z$date_time_between(start_date = start_date)
 # in the year 1900
 z$date_time_between("1900-01-01 00:00:00 PST", "1900-12-31 00:00:00 PST")
 z$date_time_between("1900-01-01", "1900-12-31")
+
+# to show only the date, use format() or strftime(). Note that in a
+# format, "\%m" is the month and "\%M" is the minute
+x <- z$date_time_between("1900-01-01", "1900-12-31")
+format(x, "\%Y-\%m-\%d")
 }
 \references{
 https://en.wikipedia.org/wiki/Unix_time
@@ -92,7 +98,7 @@ explicit \code{start_date} or \code{end_date} values
 \describe{
 \item{\code{start_date}}{start date, a valid date format}
 
-\item{\code{end_date}}{start date, a valid date format, default: "now"}
+\item{\code{end_date}}{end date, a valid date format, default: "now"}
 }
 \if{html}{\out{</div>}}
 }
@@ -205,7 +211,8 @@ generate a timezone
 \if{latex}{\out{\hypertarget{method-DateTimeProvider-date_time_between}{}}}
 \subsection{Method \code{date_time_between()}}{
 Generate a date time based on a random date between
-two given dates
+two given dates. The result is a \code{POSIXct} date time; use \code{\link[=format]{format()}}
+to turn it into text, for example \code{format(x, "\%Y-\%m-\%d")}
 \subsection{Usage}{
 \if{html}{\out{<div class="r">}}\preformatted{DateTimeProvider$date_time_between(start_date, end_date = "now", tzinfo = NULL)}\if{html}{\out{</div>}}
 }
@@ -215,7 +222,7 @@ two given dates
 \describe{
 \item{\code{start_date}}{start date, a valid date format}
 
-\item{\code{end_date}}{start date, a valid date format, default: "now"}
+\item{\code{end_date}}{end date, a valid date format, default: "now"}
 
 \item{\code{tzinfo}}{timezone, see \link{timezone}}
 }
