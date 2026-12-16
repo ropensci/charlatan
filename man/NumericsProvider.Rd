@@ -84,7 +84,9 @@ get a double, pulls from normal distribution
 \if{html}{\out{<a id="method-NumericsProvider-integer"></a>}}
 \if{latex}{\out{\hypertarget{method-NumericsProvider-integer}{}}}
 \subsection{Method \code{integer()}}{
-get an integer, runs \code{\link[=sample]{sample()}} on range given
+get an integer, runs \code{\link[=sample]{sample()}} on range given.
+Non-integer bounds are rounded inwards, so results stay
+whole numbers between \code{min} and \code{max}.
 \subsection{Usage}{
 \if{html}{\out{<div class="r">}}\preformatted{NumericsProvider$integer(n = 1, min = 1, max = 1000)}\if{html}{\out{</div>}}
 }

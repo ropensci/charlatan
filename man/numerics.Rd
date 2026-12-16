@@ -40,6 +40,11 @@ ch_beta(n = 1, shape1, shape2, ncp = 0)
 \description{
 Create numbers
 }
+\details{
+\code{ch_integer()} returns whole numbers (of type double). Non-integer
+\code{min} and \code{max} are rounded inwards, and it errors if no whole number lies
+between them.
+}
 \examples{
 ch_double()
 ch_double(10)
