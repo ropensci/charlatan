@@ -1,5 +1,8 @@
 # charlatan (development version)
 
+### NEW FEATURES
+* New `ch_credit_card_expire()` and `ch_credit_card_full()`, and the matching `CreditCardProvider` methods `credit_card_expire()` and `credit_card_full()`, which were left unported from Python faker. `credit_card_expire()` gives a month/year between today and 10 years from today; `credit_card_full()` gives the card type, owner name, number with expiry date, and security code (#5).
+
 ### BUG FIXES
 * `CompanyProvider$catch_phrase()` and `$bs()` no longer return an empty string for locales without those word lists (bg_BG, cs_CZ, de_DE, fa_IR, hr_HR, and `bs()` for fr_FR). They now use the en_US words with a warning, like other locale fallbacks.
 * `ch_integer()` and `NumericsProvider$integer()` no longer return non-whole numbers when `min` or `max` is not a whole number. The bounds are rounded inwards, and a clear error is given when no whole number lies between them. The result is still of type double, as before.
