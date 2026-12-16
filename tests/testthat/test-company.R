@@ -64,3 +64,20 @@ test_that("`bs()` works", {
     expect_gt(nchar(bs), 0)
   }
 })
+
+test_that("`catch_phrase()` and `bs()` fall back to en_US with a warning", {
+  no_cp <- c("bg_BG", "cs_CZ", "de_DE", "fa_IR", "hr_HR")
+  for (loc in no_cp) {
+    aa <- cr_loc_spec_provider("CompanyProvider", locale = loc)
+    expect_warning(cp <- aa$catch_phrase(), "en_US")
+    expect_gt(nchar(cp), 0)
+  }
+  for (loc in c(no_cp, "fr_FR")) {
+    aa <- cr_loc_spec_provider("CompanyProvider", locale = loc)
+    expect_warning(bs <- aa$bs(), "en_US")
+    expect_gt(nchar(bs), 0)
+  }
+  # locales with their own words do not warn
+  expect_no_warning(cr_loc_spec_provider("CompanyProvider", "fr_FR")$catch_phrase())
+  expect_no_warning(cr_loc_spec_provider("CompanyProvider", "it_IT")$bs())
+})

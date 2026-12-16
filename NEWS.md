@@ -1,6 +1,7 @@
 # charlatan (development version)
 
 ### BUG FIXES
+* `CompanyProvider$catch_phrase()` and `$bs()` no longer return an empty string for locales without those word lists (bg_BG, cs_CZ, de_DE, fa_IR, hr_HR, and `bs()` for fr_FR). They now use the en_US words with a warning, like other locale fallbacks.
 * `ch_integer()` and `NumericsProvider$integer()` no longer return non-whole numbers when `min` or `max` is not a whole number. The bounds are rounded inwards, and a clear error is given when no whole number lies between them. The result is still of type double, as before.
 * `MissingDataProvider$make_missing()` returns an empty input unchanged instead of erroring.
 * DOIs from `ch_doi()` / `DOIProvider` always have a registrant code of at least four digits, like real DOIs.

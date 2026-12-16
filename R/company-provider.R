@@ -30,17 +30,32 @@ CompanyProvider <- R6::R6Class(
       whisker::whisker.render(template = pattern, data = dat)
     },
 
-    #' @description a catch phrase
+    #' @description a catch phrase. Locales without catch phrase words
+    #' use the en_US words, with a warning.
     catch_phrase = function() {
+      if (length(private$catch_phrase_words) == 0) {
+        return(private$en_US_fallback("catch_phrase"))
+      }
       private$makeit(private$catch_phrase_words)
     },
 
-    #' @description BS words
+    #' @description BS words. Locales without BS words use the en_US
+    #' words, with a warning.
     bs = function() {
+      if (length(private$bsWords) == 0) {
+        return(private$en_US_fallback("bs"))
+      }
       private$makeit(private$bsWords)
     }
   ),
   private = list(
+    en_US_fallback = function(method) {
+      warning(sprintf(
+        "CompanyProvider locale %s has no data for %s(), defaulting to en_US locale.",
+        self$locale, method
+      ), call. = FALSE)
+      CompanyProvider_en_US$new()[[method]]()
+    },
     makeit = function(x) {
       result <- list()
       for (i in seq_along(x)) {
