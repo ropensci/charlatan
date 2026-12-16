@@ -9,6 +9,9 @@
 #' @param max maximum value
 #' @param shape1,shape2 non-negative parameters of the Beta distribution
 #' @param ncp non-centrality parameter
+#' @details `ch_integer()` returns whole numbers (of type double). Non-integer
+#' `min` and `max` are rounded inwards, and it errors if no whole number lies
+#' between them.
 #' @examples
 #' ch_double()
 #' ch_double(10)

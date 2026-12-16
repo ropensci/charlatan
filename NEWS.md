@@ -1,6 +1,7 @@
 # charlatan (development version)
 
 ### BUG FIXES
+* `ch_integer()` and `NumericsProvider$integer()` no longer return non-whole numbers when `min` or `max` is not a whole number. The bounds are rounded inwards, and a clear error is given when no whole number lies between them. The result is still of type double, as before.
 * `MissingDataProvider$make_missing()` returns an empty input unchanged instead of erroring.
 * DOIs from `ch_doi()` / `DOIProvider` always have a registrant code of at least four digits, like real DOIs.
 * `no_NO` is now an allowed locale for `PhoneNumberProvider`, so `ch_phone_number(locale = "no_NO")` works.
