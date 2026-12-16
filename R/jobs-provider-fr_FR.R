@@ -451,7 +451,7 @@ job_formats_fr_fr <- c(
   "Masseur-kin\u00e9sith\u00e9rapeute",
   "Matelot",
   "Ma\u00eetre-chien",
-  "Ma\u00eetre  d\'h\u00f4tel",
+  "Ma\u00eetre d\'h\u00f4tel",
   "Ma\u00eetre nageur sauveteur",
   "M\u00e9canicien",
   "M\u00e9canicien",

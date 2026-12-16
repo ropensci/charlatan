@@ -25,3 +25,9 @@ test_that("ch_doi - n parameter", {
   expect_equal(length(ch_doi(n = 100)), 100)
   expect_equal(length(ch_doi(n = 500)), 500)
 })
+
+test_that("DOI registrant codes have at least four digits", {
+  z <- DOIProvider$new()
+  dois <- replicate(1000, z$render())
+  expect_true(all(grepl("^10\\.[0-9]{4,}/", dois)))
+})
