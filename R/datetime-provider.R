@@ -207,7 +207,7 @@ dt_countries <- list(
 #' @description date and time methods
 #' @export
 #' @param start_date start date, a valid date format
-#' @param end_date start date, a valid date format, default: "now"
+#' @param end_date end date, a valid date format, default: "now"
 #' @param tzinfo timezone, see [timezone]
 #' @param timestamp a timestamp
 #' @param date a date, in a valid date format
@@ -218,7 +218,8 @@ dt_countries <- list(
 #' z$century()
 #' z$timezone()
 #' z$unix_time()
-#' z$date("%Y-%M-%d")
+#' z$date()
+#' z$date("%d/%m/%Y")
 #' z$date_time()
 #' z$year()
 #' z$iso8601("1932-02-12 05:32:12")
@@ -230,6 +231,11 @@ dt_countries <- list(
 #' # in the year 1900
 #' z$date_time_between("1900-01-01 00:00:00 PST", "1900-12-31 00:00:00 PST")
 #' z$date_time_between("1900-01-01", "1900-12-31")
+#'
+#' # to show only the date, use format() or strftime(). Note that in a
+#' # format, "%m" is the month and "%M" is the minute
+#' x <- z$date_time_between("1900-01-01", "1900-12-31")
+#' format(x, "%Y-%m-%d")
 DateTimeProvider <- R6::R6Class(
   inherit = BareProvider,
   "DateTimeProvider",
@@ -287,7 +293,8 @@ DateTimeProvider <- R6::R6Class(
     },
 
     #' @description Generate a date time based on a random date between
-    #' two given dates
+    #' two given dates. The result is a `POSIXct` date time; use [format()]
+    #' to turn it into text, for example `format(x, "%Y-%m-%d")`
     date_time_between = function(start_date, end_date = "now", tzinfo = NULL) {
       timestamp <- private$timestamp_between(start_date, end_date)
       return(self$date_time_fromtimestamp(timestamp, tzinfo))
