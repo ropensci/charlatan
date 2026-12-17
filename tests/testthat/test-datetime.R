@@ -83,3 +83,19 @@ test_that("ch_date_time returns POSIXct for any n", {
   }
   expect_identical(class(fraudster()$date_time(3)), class(ch_date_time(3)))
 })
+
+test_that("time zones do not use old or merged IANA names", {
+  # these names are only links in the time zone database, and some systems
+  # (for example Debian and Ubuntu without tzdata-legacy) do not have them
+  old <- c(
+    "Africa/Asmera", "Asia/Calcutta", "Pacific/Enderbury", "Asia/Rangoon",
+    "Asia/Katmandu", "Europe/Kiev", "Europe/Uzhgorod", "Europe/Zaporozhye",
+    "Asia/Saigon", "Pacific/Truk", "Pacific/Ponape", "America/Montreal",
+    "America/Nipigon", "America/Thunder_Bay", "America/Pangnirtung",
+    "America/Rainy_River", "America/Yellowknife", "America/Shiprock",
+    "Asia/Harbin", "Asia/Chongqing", "Asia/Kashgar", "Australia/Currie",
+    "Asia/Choibalsan"
+  )
+  tz <- unlist(lapply(dt_countries, `[[`, 1))
+  expect_equal(intersect(tz, old), character(0))
+})
