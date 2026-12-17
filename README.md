@@ -194,6 +194,17 @@ ch_credit_card_security_code(10)
 #>  [1] "351"  "462"  "439"  "1922" "497"  "879"  "998"  "368"  "280"  "337"
 ```
 
+
+``` r
+ch_credit_card_expire(4)
+#> [1] "05/32" "11/31" "03/29" "04/31"
+cat(ch_credit_card_full())
+#> JCB 15 digit
+#> Cathern Rolfson
+#> 210043912883440 09/28
+#> CVC: 290
+```
+
 ## Documentation
 
 All providers have documentation available through the help functions.

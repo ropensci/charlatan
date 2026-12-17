@@ -4,6 +4,8 @@
 * New `ch_credit_card_expire()` and `ch_credit_card_full()`, and the matching `CreditCardProvider` methods `credit_card_expire()` and `credit_card_full()`, which were left unported from Python faker. `credit_card_expire()` gives a month/year between today and 10 years from today; `credit_card_full()` gives the card type, owner name, number with expiry date, and security code (#5).
 
 ### BUG FIXES
+* Time zones from `ch_timezone()`, `DateTimeProvider$timezone()` and `fraudster()$timezone()` now use current IANA names, for example `Asia/Kolkata` instead of `Asia/Calcutta` and `Europe/Kyiv` instead of `Europe/Kiev`. The old names are no longer in the time zone database of recent systems. `Europe/Uzhgorod` and `Europe/Zaporozhye`, which are now part of `Europe/Kyiv`, are removed.
+* `BaseProvider$randomize_nb_elements()` compared with `min` instead of `max`, so giving `max` could replace any value with `max`.
 * `CompanyProvider$catch_phrase()` and `$bs()` no longer return an empty string for locales without those word lists (bg_BG, cs_CZ, de_DE, fa_IR, hr_HR, and `bs()` for fr_FR). They now use the en_US words with a warning, like other locale fallbacks.
 * `ch_integer()` and `NumericsProvider$integer()` no longer return non-whole numbers when `min` or `max` is not a whole number. The bounds are rounded inwards, and a clear error is given when no whole number lies between them. The result is still of type double, as before.
 * `MissingDataProvider$make_missing()` returns an empty input unchanged instead of erroring.

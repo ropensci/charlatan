@@ -83,3 +83,10 @@ test_that("ch_date_time returns POSIXct for any n", {
   }
   expect_identical(class(fraudster()$date_time(3)), class(ch_date_time(3)))
 })
+
+test_that("all time zones are current IANA names", {
+  # the time zone database on CRAN machines may be older than ours
+  skip_on_cran()
+  tz <- unlist(lapply(dt_countries, `[[`, 1))
+  expect_equal(setdiff(tz, OlsonNames()), character(0))
+})
