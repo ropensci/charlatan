@@ -1,7 +1,9 @@
-# charlatan (development version)
+# charlatan 0.7.0
+
+Joash Joshua Ayo is the new maintainer of charlatan, taking over from Roel M. Hogervorst.
 
 ### NEW FEATURES
-* New `ch_credit_card_expire()` and `ch_credit_card_full()`, and the matching `CreditCardProvider` methods `credit_card_expire()` and `credit_card_full()`, which were left unported from Python faker. `credit_card_expire()` gives a month/year between today and 10 years from today; `credit_card_full()` gives the card type, owner name, number with expiry date, and security code (#5).
+* New `ch_credit_card_expire()` and `ch_credit_card_full()`, and the matching `CreditCardProvider` methods `credit_card_expire()` and `credit_card_full()`, which had not been ported from Python faker yet. `credit_card_expire()` gives a month/year between today and 10 years from today; `credit_card_full()` gives the card type, owner name, number with expiry date, and security code (#5).
 
 ### BUG FIXES
 * Time zones from `ch_timezone()`, `DateTimeProvider$timezone()` and `fraudster()$timezone()` now use current IANA names, for example `Asia/Kolkata` instead of `Asia/Calcutta` and `Europe/Kyiv` instead of `Europe/Kiev`. The old names are no longer in the time zone database of recent systems. Zones that have been merged into another zone of the same country, such as `Europe/Uzhgorod` (now `Europe/Kyiv`) and `America/Montreal` (now `America/Toronto`), are removed.
@@ -11,7 +13,7 @@
 * `MissingDataProvider$make_missing()` returns an empty input unchanged instead of erroring.
 * DOIs from `ch_doi()` / `DOIProvider` always have a registrant code of at least four digits, like real DOIs.
 * `no_NO` is now an allowed locale for `PhoneNumberProvider`, so `ch_phone_number(locale = "no_NO")` works.
-* Fixed a double space in the fr_FR job title "Maître d'hôtel".
+* Fixed a double space in the fr_FR job title `"Maître d'hôtel"`.
 * Fewer repeated warnings. `InternetProvider`, `FileProvider` and `TaxonomyProvider` no longer warn when a provider they use internally (for example `LoremProvider`) lacks the locale; they quietly use its en_US data. With `charlatan_settings(messy = TRUE)`, `ch_name()` and `PersonProvider` follow the global setting without warning, and only warn once when a different `messy` value is given explicitly. Before, every `ch_name()` call warned three times, and the test suite printed "There were 50 or more warnings".
 * `fraudster()$position()` now returns the same shape as `ch_position()`: a numeric pair for `n = 1` and a list of pairs otherwise. Before, it returned a matrix with two rows (#175).
 * When a locale has no data for a provider, `fraudster()` and the `ch_*()` functions with a `locale` argument now fall back to the en_US data with a warning, as described in the NEWS for 0.6.1. Before, `fraudster("fr_FR")$address()` and `ch_generate(locale = "ja_JP")` gave an error. `fraudster()` gives one warning that lists all providers that fall back. Unknown locales are still an error (#174).

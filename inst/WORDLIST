@@ -25,12 +25,14 @@ FraudsterClient
 Furtz
 Github
 HU
+IANA
 ISBNProvider
 ISBNs
 Identifyable
 Identifyers
 InternetProvider
 Ipsum
+Joash
 JobProvider
 Krejčí
 LV
@@ -46,6 +48,7 @@ Nikol
 NonLocalized
 NumericsProvider
 PII
+POSIXct
 ParentProviders
 PersonProvider
 PhoneNumberProvider
@@ -142,6 +145,7 @@ sv
 synthpop
 testthat
 th
+tibble
 tld
 tld's
 tlh
