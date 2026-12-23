@@ -71,3 +71,42 @@ test_that("IP address generation works", {
   expect_type(aa$ipv6(network = TRUE), "character")
   expect_true(ipaddress::is_ipv6(ipaddress::ip_network(aa$ipv6(network = TRUE))))
 })
+
+run_realistic_data_vignette <- function() {
+  skip_if_not_installed("knitr")
+  vignette_path <- test_path("..", "..", "vignettes", "creating-realistic-data.Rmd")
+  skip_if_not(file.exists(vignette_path))
+
+  tmp_r <- tempfile(fileext = ".R")
+  on.exit(unlink(tmp_r), add = TRUE)
+  knitr::purl(vignette_path, output = tmp_r, quiet = TRUE)
+
+  env <- new.env(parent = globalenv())
+  source(tmp_r, local = env)
+  env
+}
+
+test_that("creating-realistic-data vignette builds without ipaddress", {
+  orig_require_namespace <- base::requireNamespace
+  local_mocked_bindings(
+    requireNamespace = function(package, ...) {
+      if (identical(package, "ipaddress")) {
+        return(FALSE)
+      }
+      orig_require_namespace(package, ...)
+    },
+    .package = "base"
+  )
+
+  expect_no_error(env <- run_realistic_data_vignette())
+  expect_true(exists("prot_health", envir = env))
+  expect_false("ip_address" %in% names(env$prot_health))
+})
+
+test_that("creating-realistic-data vignette includes ip_address when ipaddress is installed", {
+  skip_if_not_installed("ipaddress")
+
+  expect_no_error(env <- run_realistic_data_vignette())
+  expect_true("ip_address" %in% names(env$prot_health))
+  expect_true(ipaddress::is_ipv4(ipaddress::ip_address(env$prot_health$ip_address)))
+})

@@ -1,3 +1,9 @@
+# charlatan (development version)
+
+### BUG FIXES
+
+* `creating-realistic-data` vignette now generates the `ip_address` field conditionally when `ipaddress` is installed (#158).
+
 # charlatan 0.6.2
 
 No changes but a rebuild of the docs with a new version of devtools. Due to
