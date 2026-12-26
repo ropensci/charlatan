@@ -135,6 +135,11 @@ ch_credit_card_security_code()
 ch_credit_card_security_code(10)
 ```
 
+```{r}
+ch_credit_card_expire(4)
+cat(ch_credit_card_full())
+```
+
 ## Documentation
 
 All providers have documentation available through the help functions.

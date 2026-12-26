@@ -231,7 +231,7 @@ TaxonomyProvider <- R6::R6Class(
     #' @description Initialize new Taxonomy Provider.
     initialize = function() {
       super$initialize()
-      private$pp <- subclass("PersonProvider", locale = self$locale)
+      private$pp <- subclass_quiet("PersonProvider", locale = self$locale)
     }
   ),
   private = list(

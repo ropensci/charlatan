@@ -36,3 +36,10 @@ test_that("ch_job - locale parameter", {
     ))
   )
 })
+
+test_that("job titles have no double spaces", {
+  for (loc in JobProvider_en_US$new()$allowed_locales()) {
+    jobs <- cr_loc_spec_provider("JobProvider", loc)$.__enclos_env__$private$formats
+    expect_false(any(grepl("  ", jobs)), label = loc)
+  }
+})

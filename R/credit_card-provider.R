@@ -44,29 +44,6 @@ credit_card_types <- c(
 credit_card_types["visa"] <- credit_card_types["visa16"]
 credit_card_types["jcb"] <- credit_card_types["jcb16"]
 
-# @classmethod
-# def credit_card_expire(cls, start='now', end='+10y', date_format='%m/%y'):
-#     expire_date = DateTimeProvider.date_time_between(start, end)
-#     return expire_date.strftime(date_format)
-
-# def credit_card_full(self, card_type=None):
-#     card = self._credit_card_type(card_type)
-
-#     tpl = ('{provider}\n'
-#            '{owner}\n'
-#            '{number} {expire_date}\n'
-#            '{security}: {security_nb}\n')
-
-#     tpl = tpl.format(provider = card.name,
-#                      owner = self.generator.parse("{{first_name}} {{last_name}}"),
-#                      number = self.credit_card_number(card),
-#                      expire_date = self.credit_card_expire(),
-#                      security = card.security_code,
-#                      security_nb = self.credit_card_security_code(card))
-
-#     return self.generator.parse(tpl)
-
-
 #' @title CreditCardProvider
 #' @description credit card methods
 #' @export
@@ -76,6 +53,8 @@ credit_card_types["jcb"] <- credit_card_types["jcb16"]
 #' z$credit_card_provider()
 #' z$credit_card_number()
 #' z$credit_card_security_code()
+#' z$credit_card_expire()
+#' z$credit_card_full()
 #' z$generate_number(13)
 CreditCardProvider <- R6::R6Class(
   inherit = BareProvider,
@@ -86,7 +65,7 @@ CreditCardProvider <- R6::R6Class(
     credit_card_type = function(card_type = NULL) {
       if (is.null(card_type)) {
         card_type <- super$random_element(names(credit_card_types))
-      } else if (inherits(card_type, "Creditcard")) {
+      } else if (inherits(card_type, "CreditCard")) {
         return(card_type)
       }
       return(credit_card_types[[card_type]])
@@ -96,25 +75,17 @@ CreditCardProvider <- R6::R6Class(
     #' @param prefix the start of the CC number as a string, any number of digits.
     #' @param length the length of the CC number to generate. Typically 13 or 16
     generate_number = function(prefix, length = 13) {
-      number <- prefix
-      # Generate random char digits
-      number <- paste0(number, paste0(rep("#", (length - length(prefix) - 1)), collapse = ""))
-      number <- super$numerify(number)
-      reverse <- rev_s(number)
-      # Calculate sum
-      tot <- 0
-      pos <- 1
-      while (pos < length - 1) {
-        tot <- sum(tot, self$luhn_lookup[[substring(reverse, pos, pos)]])
-        if (pos != (length - 2)) {
-          tot <- sum(tot, as.integer(substring(reverse, pos + 1, pos + 1)))
-        }
-        pos <- sum(pos, 2)
-      }
-      # Calculate check digit
-      check_digit <- (10 - (tot %% 10)) %% 10
-      number <- paste0(number, as.character(check_digit))
-      return(number)
+      prefix <- as.character(prefix)
+      # Generate random digits, leaving room for the check digit
+      n_random <- length - nchar(prefix) - 1
+      number <- paste0(prefix, super$numerify(strrep("#", n_random)))
+      # Calculate the Luhn check digit
+      digits <- rev(as.integer(strsplit(number, "")[[1]]))
+      doubled <- seq_along(digits) %% 2 == 1
+      digits[doubled] <- digits[doubled] * 2
+      digits[digits > 9] <- digits[digits > 9] - 9
+      check_digit <- (10 - (sum(digits) %% 10)) %% 10
+      paste0(number, check_digit)
     },
 
     #' @description credit card provider
@@ -134,10 +105,31 @@ CreditCardProvider <- R6::R6Class(
       self$generate_number(prefix, card$length)
     },
 
-    # credit_card_expire = function(start = 'now', end = '+10y', date_format = '%m/%y') {
-    #   expire_date <- DateTimeProvider$date_time_between(start, end)
-    #   return(expire_date$strftime(date_format))
-    # },
+    #' @description credit card expiry date
+    #' @param start_date,end_date (character/Date) the expiry date is
+    #' picked between these dates. Default: from today to 10 years from today
+    #' @param date_format (character) format of the date, passed to
+    #' [format()]. Default: `"%m/%y"`
+    credit_card_expire = function(start_date = Sys.Date(),
+                                  end_date = Sys.Date() + 3652,
+                                  date_format = "%m/%y") {
+      dt <- DateTimeProvider$new()$date_time_between(start_date, end_date)
+      format(dt, date_format)
+    },
+
+    #' @description a full credit card: card type, owner name,
+    #' number with expiry date, and security code, on separate lines
+    #' @param card_type (character) a card type, see `credit_card_types`
+    credit_card_full = function(card_type = NULL) {
+      card <- self$credit_card_type(card_type)
+      pp <- PersonProvider_en_US$new()
+      paste0(
+        card$name, "\n",
+        pp$first_name(), " ", pp$last_name(), "\n",
+        self$credit_card_number(card), " ", self$credit_card_expire(), "\n",
+        card$security_code, ": ", self$credit_card_security_code(card)
+      )
+    },
 
     #' @description credit card security code
     #' @param card_type (character) a card type, see `credit_card_types`

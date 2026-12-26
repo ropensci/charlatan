@@ -13,7 +13,8 @@ ch_name(n = 1, locale = NULL, messy = FALSE)
 \code{PersonProvider$new()$allowed_locales()} for locales supported
 (default: en_US)}
 
-\item{messy}{(logical) make some messy data. Default: \code{FALSE}}
+\item{messy}{(logical) make some messy data. Default: \code{FALSE}, or the
+global setting from \code{\link[=charlatan_settings]{charlatan_settings()}} when \code{messy} is not given}
 }
 \description{
 Create fake person names

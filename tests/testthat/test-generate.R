@@ -56,11 +56,20 @@ test_that("ch_generate fails well", {
 
   expect_error(
     ch_generate(n = "Asdf"),
-    "n must be of class integer, numeric"
+    "n must be a single non-negative whole number"
   )
 
   expect_error(
     ch_generate(locale = "foobar"),
     "There is no locale foobar for provider PersonProvider"
   )
+})
+
+test_that("ch_generate falls back to en_US for providers without the locale", {
+  expect_warning(
+    out <- ch_generate("name", "job", n = 2, locale = "ja_JP"),
+    "JobProvider does not have locale ja_JP, defaulting to en_US"
+  )
+  expect_equal(nrow(out), 2)
+  expect_type(out$job, "character")
 })

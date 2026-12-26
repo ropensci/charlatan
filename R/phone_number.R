@@ -17,14 +17,14 @@
 #' ch_phone_number(locale = "en_CA")
 #' ch_phone_number(locale = "lv_LV")
 ch_phone_number <- function(n = 1, locale = NULL) {
-  assert(n, c("integer", "numeric"))
+  check_n(n)
   if (is.null(locale)) {
     locale <- "en_US"
   }
-  pn <- cr_loc_spec_provider("PhoneNumberProvider", locale)
+  pn <- locale_provider("PhoneNumberProvider", locale)
   if (n == 1) {
     pn$render()
   } else {
-    replicate(n, pn$render())
+    rep_n(n, pn$render())
   }
 }

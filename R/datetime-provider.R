@@ -16,7 +16,7 @@ dt_countries <- list(
   list(c("Africa/Luanda"), "code" = "AO", "continent" = "Africa", "name" = "Angola", "capital" = "Luanda"),
   list(c("America/Argentina/Buenos_Aires", "America/Argentina/Cordoba", "America/Argentina/Jujuy", "America/Argentina/Tucuman", "America/Argentina/Catamarca", "America/Argentina/La_Rioja", "America/Argentina/San_Juan", "America/Argentina/Mendoza", "America/Argentina/Rio_Gallegos", "America/Argentina/Ushuaia"), "code" = "AR", "continent" = "South America", "name" = "Argentina", "capital" = "Buenos Aires"),
   list(c("Europe/Vienna"), "code" = "AT", "continent" = "Europe", "name" = "Austria", "capital" = "Vienna"),
-  list(c("Australia/Lord_Howe", "Australia/Hobart", "Australia/Currie", "Australia/Melbourne", "Australia/Sydney", "Australia/Broken_Hill", "Australia/Brisbane", "Australia/Lindeman", "Australia/Adelaide", "Australia/Darwin", "Australia/Perth"), "code" = "AU", "continent" = "Oceania", "name" = "Australia", "capital" = "Canberra"),
+  list(c("Australia/Lord_Howe", "Australia/Hobart", "Australia/Melbourne", "Australia/Sydney", "Australia/Broken_Hill", "Australia/Brisbane", "Australia/Lindeman", "Australia/Adelaide", "Australia/Darwin", "Australia/Perth"), "code" = "AU", "continent" = "Oceania", "name" = "Australia", "capital" = "Canberra"),
   list(c("Asia/Baku"), "code" = "AZ", "continent" = "Asia", "name" = "Azerbaijan", "capital" = "Baku"),
   list(c("America/Barbados"), "code" = "BB", "continent" = "North America", "name" = "Barbados", "capital" = "Bridgetown"),
   list(c("Asia/Dhaka"), "code" = "BD", "continent" = "Asia", "name" = "Bangladesh", "capital" = "Dhaka"),
@@ -34,13 +34,13 @@ dt_countries <- list(
   list(c("Africa/Gaborone"), "code" = "BW", "continent" = "Africa", "name" = "Botswana", "capital" = "Gaborone"),
   list(c("Europe/Minsk"), "code" = "BY", "continent" = "Europe", "name" = "Belarus", "capital" = "Minsk"),
   list(c("America/Belize"), "code" = "BZ", "continent" = "North America", "name" = "Belize", "capital" = "Belmopan"),
-  list(c("America/St_Johns", "America/Halifax", "America/Glace_Bay", "America/Moncton", "America/Goose_Bay", "America/Blanc-Sablon", "America/Montreal", "America/Toronto", "America/Nipigon", "America/Thunder_Bay", "America/Pangnirtung", "America/Iqaluit", "America/Atikokan", "America/Rankin_Inlet", "America/Winnipeg", "America/Rainy_River", "America/Cambridge_Bay", "America/Regina", "America/Swift_Current", "America/Edmonton", "America/Yellowknife", "America/Inuvik", "America/Dawson_Creek", "America/Vancouver", "America/Whitehorse", "America/Dawson"), "code" = "CA", "continent" = "North America", "name" = "Canada", "capital" = "Ottawa"),
+  list(c("America/St_Johns", "America/Halifax", "America/Glace_Bay", "America/Moncton", "America/Goose_Bay", "America/Blanc-Sablon", "America/Toronto", "America/Iqaluit", "America/Atikokan", "America/Rankin_Inlet", "America/Winnipeg", "America/Cambridge_Bay", "America/Regina", "America/Swift_Current", "America/Edmonton", "America/Inuvik", "America/Dawson_Creek", "America/Vancouver", "America/Whitehorse", "America/Dawson"), "code" = "CA", "continent" = "North America", "name" = "Canada", "capital" = "Ottawa"),
   list(c("Africa/Kinshasa", "Africa/Lubumbashi"), "code" = "CD", "continent" = "Africa", "name" = "Democratic Republic of the Congo", "capital" = "Kinshasa"),
   list(c("Africa/Brazzaville"), "code" = "CG", "continent" = "Africa", "name" = "Republic of the Congo", "capital" = "Brazzaville"),
   list(c("Africa/Abidjan"), "code" = "CI", "continent" = "Africa", "name" = "C\xc3\xb4te d'Ivoire", "capital" = "Yamoussoukro"),
   list(c("America/Santiago", "Pacific/Easter"), "code" = "CL", "continent" = "South America", "name" = "Chile", "capital" = "Santiago"),
   list(c("Africa/Douala"), "code" = "CM", "continent" = "Africa", "name" = "Cameroon", "capital" = "Yaound\xc3\xa9"),
-  list(c("Asia/Shanghai", "Asia/Harbin", "Asia/Chongqing", "Asia/Urumqi", "Asia/Kashgar"), "code" = "CN", "continent" = "Asia", "name" = "People's Republic of China", "capital" = "Beijing"),
+  list(c("Asia/Shanghai", "Asia/Urumqi"), "code" = "CN", "continent" = "Asia", "name" = "People's Republic of China", "capital" = "Beijing"),
   list(c("America/Bogota"), "code" = "CO", "continent" = "South America", "name" = "Colombia", "capital" = "Bogot\xc3\xa1"),
   list(c("America/Costa_Rica"), "code" = "CR", "continent" = "North America", "name" = "Costa Rica", "capital" = "San Jos\xc3\xa9"),
   list(c("America/Havana"), "code" = "CU", "continent" = "North America", "name" = "Cuba", "capital" = "Havana"),
@@ -55,7 +55,7 @@ dt_countries <- list(
   list(c("America/Guayaquil", "Pacific/Galapagos"), "code" = "EC", "continent" = "South America", "name" = "Ecuador", "capital" = "Quito"),
   list(c("Europe/Tallinn"), "code" = "EE", "continent" = "Europe", "name" = "Estonia", "capital" = "Tallinn"),
   list(c("Africa/Cairo"), "code" = "EG", "continent" = "Africa", "name" = "Egypt", "capital" = "Cairo"),
-  list(c("Africa/Asmera"), "code" = "ER", "continent" = "Africa", "name" = "Eritrea", "capital" = "Asmara"),
+  list(c("Africa/Asmara"), "code" = "ER", "continent" = "Africa", "name" = "Eritrea", "capital" = "Asmara"),
   list(c("Africa/Addis_Ababa"), "code" = "ET", "continent" = "Africa", "name" = "Ethiopia", "capital" = "Addis Ababa"),
   list(c("Europe/Helsinki"), "code" = "FI", "continent" = "Europe", "name" = "Finland", "capital" = "Helsinki"),
   list(c("Pacific/Fiji"), "code" = "FJ", "continent" = "Oceania", "name" = "Fiji", "capital" = "Suva"),
@@ -75,7 +75,7 @@ dt_countries <- list(
   list(c("Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura"), "code" = "ID", "continent" = "Asia", "name" = "Indonesia", "capital" = "Jakarta"),
   list(c("Europe/Dublin"), "code" = "IE", "continent" = "Europe", "name" = "Republic of Ireland", "capital" = "Dublin"),
   list(c("Asia/Jerusalem"), "code" = "IL", "continent" = "Asia", "name" = "Israel", "capital" = "Jerusalem"),
-  list(c("Asia/Calcutta"), "code" = "IN", "continent" = "Asia", "name" = "India", "capital" = "New Delhi"),
+  list(c("Asia/Kolkata"), "code" = "IN", "continent" = "Asia", "name" = "India", "capital" = "New Delhi"),
   list(c("Asia/Baghdad"), "code" = "IQ", "continent" = "Asia", "name" = "Iraq", "capital" = "Baghdad"),
   list(c("Asia/Tehran"), "code" = "IR", "continent" = "Asia", "name" = "Iran", "capital" = "Tehran"),
   list(c("Atlantic/Reykjavik"), "code" = "IS", "continent" = "Europe", "name" = "Iceland", "capital" = "Reykjav\xc3\xadk"),
@@ -85,7 +85,7 @@ dt_countries <- list(
   list(c("Asia/Tokyo"), "code" = "JP", "continent" = "Asia", "name" = "Japan", "capital" = "Tokyo"),
   list(c("Africa/Nairobi"), "code" = "KE", "continent" = "Africa", "name" = "Kenya", "capital" = "Nairobi"),
   list(c("Asia/Bishkek"), "code" = "KG", "continent" = "Asia", "name" = "Kyrgyzstan", "capital" = "Bishkek"),
-  list(c("Pacific/Tarawa", "Pacific/Enderbury", "Pacific/Kiritimati"), "code" = "KI", "continent" = "Oceania", "name" = "Kiribati", "capital" = "Tarawa"),
+  list(c("Pacific/Tarawa", "Pacific/Kanton", "Pacific/Kiritimati"), "code" = "KI", "continent" = "Oceania", "name" = "Kiribati", "capital" = "Tarawa"),
   list(c("Asia/Pyongyang"), "code" = "KP", "continent" = "Asia", "name" = "North Korea", "capital" = "Pyongyang"),
   list(c("Asia/Seoul"), "code" = "KR", "continent" = "Asia", "name" = "South Korea", "capital" = "Seoul"),
   list(c("Asia/Kuwait"), "code" = "KW", "continent" = "Asia", "name" = "Kuwait", "capital" = "Kuwait City"),
@@ -101,8 +101,8 @@ dt_countries <- list(
   list(c("Pacific/Majuro", "Pacific/Kwajalein"), "code" = "MH", "continent" = "Oceania", "name" = "Marshall Islands", "capital" = "Majuro"),
   list(c("Europe/Skopje"), "code" = "MK", "continent" = "Europe", "name" = "Macedonia", "capital" = "Skopje"),
   list(c("Africa/Bamako"), "code" = "ML", "continent" = "Africa", "name" = "Mali", "capital" = "Bamako"),
-  list(c("Asia/Rangoon"), "code" = "MM", "continent" = "Asia", "name" = "Myanmar", "capital" = "Naypyidaw"),
-  list(c("Asia/Ulaanbaatar", "Asia/Hovd", "Asia/Choibalsan"), "code" = "MN", "continent" = "Asia", "name" = "Mongolia", "capital" = "Ulaanbaatar"),
+  list(c("Asia/Yangon"), "code" = "MM", "continent" = "Asia", "name" = "Myanmar", "capital" = "Naypyidaw"),
+  list(c("Asia/Ulaanbaatar", "Asia/Hovd"), "code" = "MN", "continent" = "Asia", "name" = "Mongolia", "capital" = "Ulaanbaatar"),
   list(c("Africa/Nouakchott"), "code" = "MR", "continent" = "Africa", "name" = "Mauritania", "capital" = "Nouakchott"),
   list(c("Europe/Malta"), "code" = "MT", "continent" = "Europe", "name" = "Malta", "capital" = "Valletta"),
   list(c("Indian/Mauritius"), "code" = "MU", "continent" = "Africa", "name" = "Mauritius", "capital" = "Port Louis"),
@@ -117,7 +117,7 @@ dt_countries <- list(
   list(c("America/Managua"), "code" = "NI", "continent" = "North America", "name" = "Nicaragua", "capital" = "Managua"),
   list(c("Europe/Amsterdam"), "code" = "NL", "continent" = "Europe", "name" = "Kingdom of the Netherlands", "capital" = "Amsterdam"),
   list(c("Europe/Oslo"), "code" = "NO", "continent" = "Europe", "name" = "Norway", "capital" = "Oslo"),
-  list(c("Asia/Katmandu"), "code" = "NP", "continent" = "Asia", "name" = "Nepal", "capital" = "Kathmandu"),
+  list(c("Asia/Kathmandu"), "code" = "NP", "continent" = "Asia", "name" = "Nepal", "capital" = "Kathmandu"),
   list(c("Pacific/Nauru"), "code" = "NR", "continent" = "Oceania", "name" = "Nauru", "capital" = "Yaren"),
   list(c("Pacific/Auckland", "Pacific/Chatham"), "code" = "NZ", "continent" = "Oceania", "name" = "New Zealand", "capital" = "Wellington"),
   list(c("Asia/Muscat"), "code" = "OM", "continent" = "Asia", "name" = "Oman", "capital" = "Muscat"),
@@ -159,14 +159,14 @@ dt_countries <- list(
   list(c("America/Port_of_Spain"), "code" = "TT", "continent" = "North America", "name" = "Trinidad and Tobago", "capital" = "Port of Spain"),
   list(c("Pacific/Funafuti"), "code" = "TV", "continent" = "Oceania", "name" = "Tuvalu", "capital" = "Funafuti"),
   list(c("Africa/Dar_es_Salaam"), "code" = "TZ", "continent" = "Africa", "name" = "Tanzania", "capital" = "Dodoma"),
-  list(c("Europe/Kiev", "Europe/Uzhgorod", "Europe/Zaporozhye", "Europe/Simferopol"), "code" = "UA", "continent" = "Europe", "name" = "Ukraine", "capital" = "Kiev"),
+  list(c("Europe/Kyiv", "Europe/Simferopol"), "code" = "UA", "continent" = "Europe", "name" = "Ukraine", "capital" = "Kiev"),
   list(c("Africa/Kampala"), "code" = "UG", "continent" = "Africa", "name" = "Uganda", "capital" = "Kampala"),
-  list(c("America/New_York", "America/Detroit", "America/Kentucky/Louisville", "America/Kentucky/Monticello", "America/Indiana/Indianapolis", "America/Indiana/Marengo", "America/Indiana/Knox", "America/Indiana/Vevay", "America/Chicago", "America/Indiana/Vincennes", "America/Indiana/Petersburg", "America/Menominee", "America/North_Dakota/Center", "America/North_Dakota/New_Salem", "America/Denver", "America/Boise", "America/Shiprock", "America/Phoenix", "America/Los_Angeles", "America/Anchorage", "America/Juneau", "America/Yakutat", "America/Nome", "America/Adak", "Pacific/Honolulu"), "code" = "US", "continent" = "North America", "name" = "United States", "capital" = "Washington, D.C."),
+  list(c("America/New_York", "America/Detroit", "America/Kentucky/Louisville", "America/Kentucky/Monticello", "America/Indiana/Indianapolis", "America/Indiana/Marengo", "America/Indiana/Knox", "America/Indiana/Vevay", "America/Chicago", "America/Indiana/Vincennes", "America/Indiana/Petersburg", "America/Menominee", "America/North_Dakota/Center", "America/North_Dakota/New_Salem", "America/Denver", "America/Boise", "America/Phoenix", "America/Los_Angeles", "America/Anchorage", "America/Juneau", "America/Yakutat", "America/Nome", "America/Adak", "Pacific/Honolulu"), "code" = "US", "continent" = "North America", "name" = "United States", "capital" = "Washington, D.C."),
   list(c("America/Montevideo"), "code" = "UY", "continent" = "South America", "name" = "Uruguay", "capital" = "Montevideo"),
   list(c("Asia/Samarkand", "Asia/Tashkent"), "code" = "UZ", "continent" = "Asia", "name" = "Uzbekistan", "capital" = "Tashkent"),
   list(c("Europe/Vatican"), "code" = "VA", "continent" = "Europe", "name" = "Vatican City", "capital" = "Vatican City"),
   list(c("America/Caracas"), "code" = "VE", "continent" = "South America", "name" = "Venezuela", "capital" = "Caracas"),
-  list(c("Asia/Saigon"), "code" = "VN", "continent" = "Asia", "name" = "Vietnam", "capital" = "Hanoi"),
+  list(c("Asia/Ho_Chi_Minh"), "code" = "VN", "continent" = "Asia", "name" = "Vietnam", "capital" = "Hanoi"),
   list(c("Pacific/Efate"), "code" = "VU", "continent" = "Oceania", "name" = "Vanuatu", "capital" = "Port Vila"),
   list(c("Asia/Aden"), "code" = "YE", "continent" = "Asia", "name" = "Yemen", "capital" = "Sana'a"),
   list(c("Africa/Lusaka"), "code" = "ZM", "continent" = "Africa", "name" = "Zambia", "capital" = "Lusaka"),
@@ -184,7 +184,7 @@ dt_countries <- list(
   list(c("America/Grenada"), "code" = "GD", "continent" = "North America", "name" = "Grenada", "capital" = "St. George's"),
   list(c("Asia/Almaty", "Asia/Qyzylorda", "Asia/Aqtobe", "Asia/Aqtau", "Asia/Oral"), "code" = "KZ", "continent" = "Asia", "name" = "Kazakhstan", "capital" = "Astana"),
   list(c("Asia/Vientiane"), "code" = "LA", "continent" = "Asia", "name" = "Laos", "capital" = "Vientiane"),
-  list(c("Pacific/Truk", "Pacific/Ponape", "Pacific/Kosrae"), "code" = "FM", "continent" = "Oceania", "name" = "Federated States of Micronesia", "capital" = "Palikir"),
+  list(c("Pacific/Chuuk", "Pacific/Pohnpei", "Pacific/Kosrae"), "code" = "FM", "continent" = "Oceania", "name" = "Federated States of Micronesia", "capital" = "Palikir"),
   list(c("Europe/Chisinau"), "code" = "MD", "continent" = "Europe", "name" = "Moldova", "capital" = "Chi\xc5\x9fin\xc4\x83u"),
   list(c("Europe/Monaco"), "code" = "MC", "continent" = "Europe", "name" = "Monaco", "capital" = "Monaco"),
   list(c("Europe/Podgorica"), "code" = "ME", "continent" = "Europe", "name" = "Montenegro", "capital" = "Podgorica"),
@@ -207,7 +207,7 @@ dt_countries <- list(
 #' @description date and time methods
 #' @export
 #' @param start_date start date, a valid date format
-#' @param end_date start date, a valid date format, default: "now"
+#' @param end_date end date, a valid date format, default: "now"
 #' @param tzinfo timezone, see [timezone]
 #' @param timestamp a timestamp
 #' @param date a date, in a valid date format
@@ -218,7 +218,8 @@ dt_countries <- list(
 #' z$century()
 #' z$timezone()
 #' z$unix_time()
-#' z$date("%Y-%M-%d")
+#' z$date()
+#' z$date("%d/%m/%Y")
 #' z$date_time()
 #' z$year()
 #' z$iso8601("1932-02-12 05:32:12")
@@ -230,6 +231,11 @@ dt_countries <- list(
 #' # in the year 1900
 #' z$date_time_between("1900-01-01 00:00:00 PST", "1900-12-31 00:00:00 PST")
 #' z$date_time_between("1900-01-01", "1900-12-31")
+#'
+#' # to show only the date, use format() or strftime(). Note that in a
+#' # format, "%m" is the month and "%M" is the minute
+#' x <- z$date_time_between("1900-01-01", "1900-12-31")
+#' format(x, "%Y-%m-%d")
 DateTimeProvider <- R6::R6Class(
   inherit = BareProvider,
   "DateTimeProvider",
@@ -282,11 +288,13 @@ DateTimeProvider <- R6::R6Class(
 
     #' @description generate a timezone
     timezone = function() {
-      super$random_element(self$countries)
+      country <- self$countries[[sample.int(length(self$countries), 1)]]
+      super$random_element(country[[1]])
     },
 
     #' @description Generate a date time based on a random date between
-    #' two given dates
+    #' two given dates. The result is a `POSIXct` date time; use [format()]
+    #' to turn it into text, for example `format(x, "%Y-%m-%d")`
     date_time_between = function(start_date, end_date = "now", tzinfo = NULL) {
       timestamp <- private$timestamp_between(start_date, end_date)
       return(self$date_time_fromtimestamp(timestamp, tzinfo))

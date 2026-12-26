@@ -15,6 +15,9 @@ MissingDataProvider <- R6::R6Class(
     #' the input vector `x` (up to `length(x)`). Then picks `N` random
     #' positions and replaces them with NA matching the input class.
     make_missing = function(x) {
+      if (length(x) == 0) {
+        return(x)
+      }
       n <- super$random_element(seq_along(x))
       na_value <- switch(class(x),
         character = NA_character_,

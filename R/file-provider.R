@@ -51,7 +51,7 @@ FileProvider <- R6::R6Class(
     #' `category` is ignored.
     file_name = function(category = NULL, extension = NULL) {
       x <- if (!is.null(extension)) extension else self$file_extension(category)
-      filename <- subclass(provider = "LoremProvider", locale = self$locale)$word()
+      filename <- subclass_quiet(provider = "LoremProvider", locale = self$locale)$word()
       sprintf("%s.%s", filename, x)
     },
 
@@ -80,7 +80,7 @@ FileProvider <- R6::R6Class(
       for (d in seq_len(depth)) {
         path <- sprintf(
           "/%s%s",
-          subclass(provider = "LoremProvider", locale = self$locale)$word(), path
+          subclass_quiet(provider = "LoremProvider", locale = self$locale)$word(), path
         )
       }
       return(path)

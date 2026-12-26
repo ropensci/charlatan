@@ -10,14 +10,14 @@
 #' ch_ssn()
 #' ch_ssn(10)
 ch_ssn <- function(n = 1, locale = NULL) {
-  assert(n, c("integer", "numeric"))
+  check_n(n)
   if (is.null(locale)) {
     locale <- "en_US"
   }
-  x <- cr_loc_spec_provider("SSNProvider", locale)
+  x <- locale_provider("SSNProvider", locale)
   if (n == 1) {
     x$render()
   } else {
-    replicate(n, x$render())
+    rep_n(n, x$render())
   }
 }

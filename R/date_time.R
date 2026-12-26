@@ -14,35 +14,32 @@
 #' ch_date_time()
 #' ch_date_time(20)
 ch_timezone <- function(n = 1) {
-  assert(n, c("integer", "numeric"))
+  check_n(n)
   if (n == 1) {
     DateTimeProvider$new()$timezone()
   } else {
     x <- DateTimeProvider$new()
-    replicate(n, x$timezone())
+    rep_n(n, x$timezone())
   }
 }
 
 #' @export
 #' @rdname date_time
 ch_unix_time <- function(n = 1) {
-  assert(n, c("integer", "numeric"))
+  check_n(n)
   if (n == 1) {
     DateTimeProvider$new()$unix_time()
   } else {
     x <- DateTimeProvider$new()
-    replicate(n, x$unix_time())
+    rep_n(n, x$unix_time())
   }
 }
 
 #' @export
 #' @rdname date_time
 ch_date_time <- function(n = 1) {
-  assert(n, c("integer", "numeric"))
-  if (n == 1) {
-    DateTimeProvider$new()$date_time()
-  } else {
-    x <- DateTimeProvider$new()
-    replicate(n, x$date_time(), simplify = FALSE)
-  }
+  check_n(n)
+  x <- DateTimeProvider$new()
+  # always a POSIXct vector, whatever n is
+  x$date_time_fromtimestamp(rep_n(n, x$unix_time()))
 }

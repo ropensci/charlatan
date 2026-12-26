@@ -5,6 +5,8 @@
 \alias{ch_credit_card_provider}
 \alias{ch_credit_card_number}
 \alias{ch_credit_card_security_code}
+\alias{ch_credit_card_expire}
+\alias{ch_credit_card_full}
 \title{Create fake credit card data}
 \usage{
 ch_credit_card_provider(n = 1)
@@ -12,6 +14,10 @@ ch_credit_card_provider(n = 1)
 ch_credit_card_number(n = 1)
 
 ch_credit_card_security_code(n = 1)
+
+ch_credit_card_expire(n = 1)
+
+ch_credit_card_full(n = 1)
 }
 \arguments{
 \item{n}{(integer) number of things to get, any non-negative integer}
@@ -30,6 +36,12 @@ ch_credit_card_number(n = 10)
 ch_credit_card_security_code()
 ch_credit_card_security_code(n = 10)
 # or even ch_credit_card_security_code(n = 500)
+
+ch_credit_card_expire()
+ch_credit_card_expire(n = 5)
+
+cat(ch_credit_card_full())
+ch_credit_card_full(n = 3)
 }
 \seealso{
 \link{CreditCardProvider}

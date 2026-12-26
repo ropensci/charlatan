@@ -86,7 +86,8 @@ a company name
 \if{html}{\out{<a id="method-CompanyProvider-catch_phrase"></a>}}
 \if{latex}{\out{\hypertarget{method-CompanyProvider-catch_phrase}{}}}
 \subsection{Method \code{catch_phrase()}}{
-a catch phrase
+a catch phrase. Locales without catch phrase words
+use the en_US words, with a warning.
 \subsection{Usage}{
 \if{html}{\out{<div class="r">}}\preformatted{CompanyProvider$catch_phrase()}\if{html}{\out{</div>}}
 }
@@ -96,7 +97,8 @@ a catch phrase
 \if{html}{\out{<a id="method-CompanyProvider-bs"></a>}}
 \if{latex}{\out{\hypertarget{method-CompanyProvider-bs}{}}}
 \subsection{Method \code{bs()}}{
-BS words
+BS words. Locales without BS words use the en_US
+words, with a warning.
 \subsection{Usage}{
 \if{html}{\out{<div class="r">}}\preformatted{CompanyProvider$bs()}\if{html}{\out{</div>}}
 }

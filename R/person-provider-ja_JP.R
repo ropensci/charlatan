@@ -1,12 +1,13 @@
 # modified from the python library faker:
 # https://github.com/joke2k/faker/blob/master/faker/providers/person/ja_JP/__init__.py
 
+# render() uses the romanized names (same as first_name() and last_name())
 person_formats_female_ja_jp <- c(
-  "{{last_name}} {{first_name_female}}"
+  "{{first_names_female}} {{last_names}}"
 )
 
 person_formats_male_ja_jp <- c(
-  "{{last_name}} {{first_name_male}}"
+  "{{first_names_male}} {{last_names}}"
 )
 
 person_formats_ja_jp <- c(
@@ -297,11 +298,12 @@ person_last_romanized_names_ja_jp <- c(
 
 person_ja_jp <- list(
   first_names = person_first_romanized_names_ja_jp,
+  first_names_female = person_first_romanized_names_female_ja_jp,
+  first_names_male = person_first_romanized_names_male_ja_jp,
   last_names = person_last_romanized_names_ja_jp
 )
 
 
-# TODO: render does not work for japanese
 #' @title Person Provider for Japanese (Japan)
 #' @inherit PersonProvider description details return
 #' @export
@@ -330,26 +332,11 @@ PersonProvider_ja_JP <- R6::R6Class(
     #' @description create a kana name.
     kana_name = function() {
       fmt <- super$random_element(private$kana_formats)
-      dat <- lapply(
-        self$person[pluck_names(fmt, private$persons)],
-        function(x) {
-          if (has_probs(x)) {
-            super$random_element_prob(x)
-          } else {
-            super$random_element(x)
-          }
-        }
+      dat <- list(
+        last_kana_name = self$last_kana_name(),
+        first_kana_name_female = self$first_kana_name_female(),
+        first_kana_name_male = self$first_kana_name_male()
       )
-      if (length(grep("first_kana_names", names(dat))) > 1) {
-        tmp <- grep("first_kana_names", names(dat), value = TRUE)
-        nms <- paste(tmp, seq_along(tmp), sep = "")
-        names(dat)[grep("first_kana_names", names(dat))] <- nms
-      }
-      if (length(grep("last_kana_names", names(dat))) > 1) {
-        tmp <- grep("last_kana_names", names(dat), value = TRUE)
-        nms <- paste(tmp, seq_along(tmp), sep = "")
-        names(dat)[grep("last_kana_names", names(dat))] <- nms
-      }
       whisker::whisker.render(fmt, data = dat)
     },
     #' @description Generate first name (kana)
@@ -366,7 +353,7 @@ PersonProvider_ja_JP <- R6::R6Class(
     },
     #' @description Generate first name female (kana)
     first_kana_name_female = function() {
-      super$random_element(private$first_kana_female)
+      super$random_element(private$first_kana_names_female)
     }
   ),
   private = list(

@@ -48,3 +48,9 @@ test_that("ch_missing fails well", {
     "argument \"x\" is missing"
   )
 })
+
+test_that("make_missing returns empty input unchanged", {
+  z <- MissingDataProvider$new()
+  expect_identical(z$make_missing(character(0)), character(0))
+  expect_identical(z$make_missing(numeric(0)), numeric(0))
+})

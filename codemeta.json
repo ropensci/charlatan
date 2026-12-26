@@ -8,7 +8,7 @@
   "codeRepository": "https://github.com/ropensci/charlatan",
   "issueTracker": "https://github.com/ropensci/charlatan/issues",
   "license": "https://spdx.org/licenses/MIT",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "programmingLanguage": {
     "@type": "ComputerLanguage",
     "name": "R",
@@ -187,7 +187,7 @@
       "@type": "SoftwareApplication",
       "identifier": "R",
       "name": "R",
-      "version": ">= 2.10"
+      "version": ">= 3.4.0"
     },
     "SystemRequirements": null
   },

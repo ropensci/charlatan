@@ -89,6 +89,12 @@ FraudsterClient <- R6::R6Class(
       ## FIXME: taxonomyprovider should not be locale specific see issue #137
       private$tp <- private$enable_provider_if_possible("TaxonomyProvider", locale = "en_US")
       private$uap <- private$enable_provider_if_possible("UserAgentProvider", locale = self$locale)
+      if (length(private$fallbacks) > 0) {
+        warning(sprintf(
+          "%s do not have locale %s, defaulting to en_US locale for these.",
+          paste(private$fallbacks, collapse = ", "), self$locale
+        ), call. = FALSE)
+      }
     },
 
     #' @description print method for the `FraudsterClient` class
@@ -102,71 +108,71 @@ FraudsterClient <- R6::R6Class(
     #' @description jobs
     job = function(n = 1) {
       private$check_prov("JobProvider", "jp")
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$jp$render())
+      check_n(n)
+      rep_n(n, private$jp$render())
     },
 
     #' @description names
     name = function(n = 1) {
       private$check_prov("PersonProvider", "pp")
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$pp$render())
+      check_n(n)
+      rep_n(n, private$pp$render())
     },
 
     #' @description colors
     color_name = function(n = 1) {
       private$check_prov("ColorProvider", "colp")
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$colp$color_name())
+      check_n(n)
+      rep_n(n, private$colp$color_name())
     },
 
     #' @description phone number
     phone_number = function(n = 1) {
       private$check_prov("PhoneNumberProvider", "pnp")
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$pnp$render())
+      check_n(n)
+      rep_n(n, private$pnp$render())
     },
 
     #' @description safe color name
     safe_color_name = function(n = 1) {
       private$check_prov("ColorProvider", "colp")
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$colp$safe_color_name())
+      check_n(n)
+      rep_n(n, private$colp$safe_color_name())
     },
     #' @description Create address
     address = function(n = 1) {
       private$check_prov("AddressProvider", "ap")
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$ap$address())
+      check_n(n)
+      rep_n(n, private$ap$address())
     },
     #' @description Create company
     company = function(n = 1) {
       private$check_prov("CompanyProvider", "comp")
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$comp$company())
+      check_n(n)
+      rep_n(n, private$comp$company())
     },
     #' @description Create an element (name).
     element = function(n = 1) {
       private$check_prov("ElementProvider", "ep")
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$ep$element())
+      check_n(n)
+      rep_n(n, private$ep$element())
     },
     #' @description Create a File name.
     #' @param category (character) a category of file extension type, one of
     #' audio, image, office, text or video. default: `NULL`.
     file_name = function(n = 1, category = NULL) {
       private$check_prov("FileProvider", "fp")
-      replicate(n, private$fp$file_name(category = category))
+      rep_n(n, private$fp$file_name(category = category))
     },
     #' @description get an email address
     email = function(n = 1) {
       private$check_prov("InternetProvider", "ip")
-      replicate(n, private$ip$email())
+      rep_n(n, private$ip$email())
     },
     #' @description a url
     url = function(n = 1) {
       private$check_prov("InternetProvider", "ip")
-      replicate(n, private$ip$url())
+      rep_n(n, private$ip$url())
     },
     #' @description Generate many paragraphs
     lorem_paragraph = function(n = 1) {
@@ -176,14 +182,14 @@ FraudsterClient <- R6::R6Class(
     #' @description Make a SSN (Social Security Number).
     ssn = function(n = 1) {
       private$check_prov("SSNProvider", "ssnp")
-      replicate(n, private$ssnp$render())
+      rep_n(n, private$ssnp$render())
     },
 
     #### NON localized providers ####
     #' @description a mac address
     mac_address = function(n = 1) {
       ip <- InternetProvider_en_US$new()
-      replicate(n, ip$mac_address())
+      rep_n(n, ip$mac_address())
     },
     #' @description create a element symbol
     element_symbol = function(n = 1) {
@@ -191,109 +197,114 @@ FraudsterClient <- R6::R6Class(
     },
     #' @description hex color
     hex_color = function(n = 1) {
-      assert(n, c("integer", "numeric"))
+      check_n(n)
       # replicate(n,private$colp$hex_color())
       ch_hex_color(n)
     },
 
     #' @description safe hex color
     safe_hex_color = function(n = 1) {
-      # assert(n, c("integer", "numeric"))
+      # check_n(n)
       # replicate(n,private$colp$safe_hex_color())
       ch_safe_hex_color(n = n)
     },
 
     #' @description rgb color
     rgb_color = function(n = 1) {
-      assert(n, c("integer", "numeric"))
+      check_n(n)
       ch_rgb_color(n = n)
     },
 
     #' @description rgb css color
     rgb_css_color = function(n = 1) {
-      assert(n, c("integer", "numeric"))
+      check_n(n)
       ch_rgb_css_color(n = n)
     },
 
     #' @description latitude
     lat = function(n = 1) {
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$coordp$lat())
+      check_n(n)
+      rep_n(n, private$coordp$lat())
     },
 
     #' @description longitude
     lon = function(n = 1) {
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$coordp$lon())
+      check_n(n)
+      rep_n(n, private$coordp$lon())
     },
 
     #' @description long/lat coordinate pair
     #' @param bbox a bounding box, see [ch_position()]
     position = function(n = 1, bbox = NULL) {
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$coordp$position(bbox = bbox))
+      check_n(n)
+      # same shape as ch_position(): a pair for n = 1, else a list of pairs
+      if (n == 1) {
+        private$coordp$position(bbox = bbox)
+      } else {
+        rep_n(n, private$coordp$position(bbox = bbox), simplify = FALSE)
+      }
     },
 
     #' @description DOIs
     doi = function(n = 1) {
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$doip$render())
+      check_n(n)
+      rep_n(n, private$doip$render())
     },
 
     #' @description date times
     timezone = function(n = 1) {
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$dtp$timezone())
+      check_n(n)
+      rep_n(n, private$dtp$timezone())
     },
 
     #' @description unix time
     unix_time = function(n = 1) {
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$dtp$unix_time())
+      check_n(n)
+      rep_n(n, private$dtp$unix_time())
     },
 
     #' @description date time
     #' @param tzinfo timezone, see [timezone]
     date_time = function(n = 1, tzinfo = NULL) {
-      assert(n, c("integer", "numeric"))
+      check_n(n)
       # unfortunately posixct gets lost in replicate.
       as.POSIXct(
-        replicate(n, private$dtp$date_time(tzinfo = tzinfo)),
+        rep_n(n, private$dtp$date_time(tzinfo = tzinfo)),
         origin = "1970-01-01", tz = tzinfo
       )
     },
 
     #' @description taxonomic genus
     genus = function(n = 1) {
-      assert(n, c("integer", "numeric"))
+      check_n(n)
 
-      replicate(n, private$tp$genus())
+      rep_n(n, private$tp$genus())
     },
 
     #' @description taxonomic epithet
     epithet = function(n = 1) {
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$tp$epithet())
+      check_n(n)
+      rep_n(n, private$tp$epithet())
     },
 
     #' @description taxonomic species (genus + epithet)
     species = function(n = 1) {
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$tp$species())
+      check_n(n)
+      rep_n(n, private$tp$species())
     },
 
     #' @description random genetic sequence
     #' @param length (integer) length of the sequence. default: 30
     sequence = function(n = 1, length = 30) {
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$sp$render(length = length))
+      check_n(n)
+      rep_n(n, private$sp$render(length = length))
     },
 
     #' @description a double
     #' @param mean mean value, default: 0
     #' @param sd standard deviation, default: 1
     double = function(n = 1, mean = 0, sd = 1) {
-      assert(n, c("integer", "numeric"))
+      check_n(n)
       private$np$double(n, mean, sd)
     },
 
@@ -301,7 +312,7 @@ FraudsterClient <- R6::R6Class(
     #' @param min minimum value, default: 1
     #' @param max maximum value, default: 1000
     integer = function(n = 1, min = 1, max = 1000) {
-      assert(n, c("integer", "numeric"))
+      check_n(n)
       private$np$integer(n, min, max)
     },
 
@@ -309,7 +320,7 @@ FraudsterClient <- R6::R6Class(
     #' @param min minimum value, default: 0
     #' @param max maximum value, default: 9999
     uniform = function(n = 1, min = 0, max = 9999) {
-      assert(n, c("integer", "numeric"))
+      check_n(n)
       private$np$unif(n, min, max)
     },
 
@@ -317,7 +328,7 @@ FraudsterClient <- R6::R6Class(
     #' @param mean mean value, default: 0
     #' @param sd standard deviation, default: 1
     norm = function(n = 1, mean = 0, sd = 1) {
-      assert(n, c("integer", "numeric"))
+      check_n(n)
       private$np$norm(n, mean, sd)
     },
 
@@ -325,7 +336,7 @@ FraudsterClient <- R6::R6Class(
     #' @param mean mean value, default: 0
     #' @param sd standard deviation, default: 1
     lnorm = function(n = 1, mean = 0, sd = 1) {
-      assert(n, c("integer", "numeric"))
+      check_n(n)
       private$np$lnorm(n, mean, sd)
     },
 
@@ -334,32 +345,32 @@ FraudsterClient <- R6::R6Class(
     #' @param shape2 non-negative parameters of the Beta distribution
     #' @param ncp non-centrality parameter, default: 0
     beta = function(n = 1, shape1, shape2, ncp = 0) {
-      assert(n, c("integer", "numeric"))
+      check_n(n)
       private$np$beta(n, shape1, shape2, ncp)
     },
 
     #' @description currency
     currency = function(n = 1) {
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$curp$render())
+      check_n(n)
+      rep_n(n, private$curp$render())
     },
 
     #' @description credit card provider
     credit_card_provider = function(n = 1) {
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$ccp$credit_card_provider())
+      check_n(n)
+      rep_n(n, private$ccp$credit_card_provider())
     },
 
     #' @description credit card number
     credit_card_number = function(n = 1) {
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$ccp$credit_card_number())
+      check_n(n)
+      rep_n(n, private$ccp$credit_card_number())
     },
 
     #' @description credit card security code
     credit_card_security_code = function(n = 1) {
-      assert(n, c("integer", "numeric"))
-      replicate(n, private$ccp$credit_card_security_code())
+      check_n(n)
+      rep_n(n, private$ccp$credit_card_security_code())
     }
   ),
   private = list(
@@ -389,9 +400,13 @@ FraudsterClient <- R6::R6Class(
       if (locale %in% cr_loc_spec_provider(provider, "en_US")$allowed_locales()) {
         cr_loc_spec_provider(provider, locale)
       } else {
-        NULL
+        # fall back to en_US; initialize() warns once for all of these
+        private$fallbacks <- c(private$fallbacks, provider)
+        cr_loc_spec_provider(provider, "en_US")
       }
     },
+    # providers that fell back to en_US
+    fallbacks = NULL,
     # check if provider is active
     check_prov = function(provider, abbr) {
       if (is.null(private[[abbr]])) {

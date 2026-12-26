@@ -6,7 +6,7 @@ Description: Make fake data that looks realistic, supporting addresses,
     times, colors, coordinates, currencies, digital object identifiers
     ('DOIs'), jobs, phone numbers, 'DNA' sequences, doubles and integers
     from distributions and within a range.
-Version: 0.6.2
+Version: 0.7.0
 Authors@R: c(
     person("Joash Joshua", "Ayo",
            email = "joashjoshua789@gmail.com",
@@ -50,7 +50,7 @@ Suggests:
 RoxygenNote: 7.3.3
 Config/testthat/edition: 3
 Depends: 
-    R (>= 2.10)
+    R (>= 3.4.0)
 Collate: 
     'address-provider-en_GB.R'
     'address-provider-en_NZ.R'

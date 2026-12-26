@@ -1,3 +1,4 @@
+640x480
 AddressProvider
 BG
 BSN
@@ -25,12 +26,17 @@ FraudsterClient
 Furtz
 Github
 HU
+IANA
+ISBN10
+ISBN10s
+ISBN13
 ISBNProvider
 ISBNs
 Identifyable
 Identifyers
 InternetProvider
 Ipsum
+Joash
 JobProvider
 Krejčí
 LV
@@ -46,10 +52,12 @@ Nikol
 NonLocalized
 NumericsProvider
 PII
+POSIXct
 ParentProviders
 PersonProvider
 PhoneNumberProvider
 PhoneProvider
+R6
 README
 RMHogervorst
 Roel
@@ -93,10 +101,12 @@ ecommerce
 el
 elfproef
 erroring
+fallbacks
 fi
 firefox
 generaate
 ggplot
+ggplot2
 github
 http
 https
@@ -106,7 +116,10 @@ init
 instantiation
 ipsum
 ipv
+ipv4
+ipv6
 iso
+iso8601
 ja
 ko
 langugage
@@ -130,6 +143,7 @@ rcorpora
 rgb
 romanized
 roxygen
+roxygen2
 rstudio
 ru
 sk
@@ -142,6 +156,8 @@ sv
 synthpop
 testthat
 th
+tibble
+timezones
 tld
 tld's
 tlh

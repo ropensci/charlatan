@@ -167,7 +167,7 @@ BareProvider <- R6::R6Class(
       "_max" <- if (le) 100 else 140
       nb <- as.integer(number * self$random_int(`_min`, `_max`) / 100)
       if (!is.null(min) && nb < min) nb <- min
-      if (!is.null(max) && nb > min) nb <- max
+      if (!is.null(max) && nb > max) nb <- max
       return(nb)
     },
     #' @description Print method for provider

@@ -33,8 +33,15 @@ NumericsProvider <- R6::R6Class(
       self$norm(n, mean, sd)
     },
 
-    #' @description get an integer, runs [sample()] on range given
+    #' @description get an integer, runs [sample()] on range given.
+    #' Non-integer bounds are rounded inwards, so results stay
+    #' whole numbers between `min` and `max`.
     integer = function(n = 1, min = 1, max = 1000) {
+      min <- ceiling(min)
+      max <- floor(max)
+      if (max < min) {
+        stop("there is no whole number between `min` and `max`", call. = FALSE)
+      }
       super$random_int(min, max, n)
     },
 

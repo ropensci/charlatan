@@ -46,6 +46,14 @@ test_that("ch_integer works", {
   expect_equal(length(ch_integer(n = 500)), 500)
 })
 
+test_that("ch_integer returns whole numbers within non-integer bounds", {
+  set.seed(1)
+  x <- ch_integer(500, min = 1.5, max = 3.5)
+  expect_true(all(x %in% 2:3))
+  expect_type(x, "double")
+  expect_error(ch_integer(min = 1.2, max = 1.8), "no whole number")
+})
+
 test_that("ch_unif works", {
   expect_type(ch_unif(), "double")
   expect_equal(length(ch_unif(n = 10)), 10)

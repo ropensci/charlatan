@@ -2,13 +2,13 @@
 # https://github.com/joke2k/faker/blob/master/faker/providers/internet/bg_BG/__init__.py
 
 int_user_name_formats_bg_bg <- c(
-  "{{last_name_female}}.{{first_name_female}}",
-  "{{last_name_male}}.{{first_name_male}}",
-  "{{last_name_male}}.{{first_name_male}}",
-  "{{first_name_male}}.{{last_name_male}}",
-  "{{first_name}}##",
-  "?{{last_name}}",
-  "{{first_name}}{{year}}"
+  "{{last_names_female}}.{{first_names_female}}",
+  "{{last_names_male}}.{{first_names_male}}",
+  "{{last_names_male}}.{{first_names_male}}",
+  "{{first_names_male}}.{{last_names_male}}",
+  "{{first_names}}##",
+  "?{{last_names_male}}",
+  "{{first_names}}19##"
 )
 
 int_email_formats_bg_bg <- c(
@@ -24,7 +24,7 @@ int_tlds_bg_bg <- c("bg", "com", "biz", "info", "net", "org", "edu")
 
 int_replacements_bg_bg <- list(
   c("\u0411", "b"),
-  c("\u0413", "r"),
+  c("\u0413", "g"),
   c("\u0414", "d"),
   c("\u0416", "zh"),
   c("\u0417", "z"),
@@ -64,7 +64,7 @@ int_replacements_bg_bg <- list(
   c("\u044e", "yu"),
   c("\u044f", "ya"),
   c("\u0411", "b"),
-  c("\u0413", "r"),
+  c("\u0413", "g"),
   c("\u0414", "d"),
   c("\u0416", "zh"),
   c("\u0417", "z"),

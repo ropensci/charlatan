@@ -38,7 +38,7 @@ test_that("fraudster - all the things work", {
   expect_type(aa$lon(), "double")
   expect_type(aa$position(), "double")
   expect_type(aa$doi(), "character")
-  expect_type(aa$timezone(), "list")
+  expect_type(aa$timezone(), "character")
   expect_type(aa$unix_time(), "double")
   expect_s3_class(aa$date_time(), "POSIXct")
   expect_type(aa$genus(), "character")
@@ -73,15 +73,27 @@ test_that("fraudster locale support works", {
     {
       bb <- fraudster(locale = "fr_FR")
     },
-    regexp = "does not have locale fr_FR"
+    regexp = "not have locale fr_FR"
   )
 
   expect_s3_class(bb, "FraudsterClient")
   expect_type(bb$locale, "character")
   expect_equal(bb$locale, "fr_FR")
 
-  # some funs don't have support in certain locales
-  expect_error(bb$color_name(), "There is no locale fr_FR for provider ColorProvider")
+  # providers without the locale fall back to en_US
+  expect_type(bb$color_name(), "character")
+  expect_type(bb$address(), "character")
+})
+
+test_that("fraudster falls back to en_US with one warning listing the providers", {
+  expect_warning(
+    fraudster(locale = "fr_FR"),
+    "AddressProvider.*ColorProvider.*do not have locale fr_FR, defaulting to en_US"
+  )
+  ja <- suppressWarnings(fraudster(locale = "ja_JP"))
+  expect_type(ja$job(), "character")
+  expect_type(ja$company(), "character")
+  expect_type(ja$email(), "character")
 })
 
 test_that("fraudster - fails well", {
@@ -103,4 +115,16 @@ test_that("FraudsterClient - fails well", {
     FraudsterClient$new(locale = "foobar"),
     "foobar not in set of available locales"
   )
+})
+
+test_that("fraudster position matches ch_position", {
+  aa <- fraudster()
+  one <- aa$position()
+  expect_type(one, "double")
+  expect_null(dim(one))
+  expect_length(one, 2)
+  many <- aa$position(n = 3)
+  expect_type(many, "list")
+  expect_length(many, 3)
+  expect_identical(class(many), class(ch_position(3)))
 })
